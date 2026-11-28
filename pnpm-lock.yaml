@@ -32,6 +32,9 @@ importers:
       pixelarticons:
         specifier: ^2.4.2
         version: 2.4.2(react@19.2.3)
+      pixelfx:
+        specifier: github:patch-gg/pixelfx
+        version: https://codeload.github.com/patch-gg/pixelfx/tar.gz/5294518ce7c72e48b6100a744596e0acf57f2826
       radix-ui:
         specifier: ^1.4.3
         version: 1.4.3(@types/react-dom@19.2.3(@types/react@19.2.13))(@types/react@19.2.13)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -3577,6 +3580,11 @@ packages:
     hasBin: true
     peerDependencies:
       react: '>=16'
+
+  pixelfx@https://codeload.github.com/patch-gg/pixelfx/tar.gz/5294518ce7c72e48b6100a744596e0acf57f2826:
+    resolution: {tarball: https://codeload.github.com/patch-gg/pixelfx/tar.gz/5294518ce7c72e48b6100a744596e0acf57f2826}
+    version: 0.3.1
+    engines: {node: '>=18'}
 
   pkce-challenge@5.0.1:
     resolution: {integrity: sha512-wQ0b/W4Fr01qtpHlqSqspcj3EhBvimsdh0KlHhH8HRZnMsEa0ea2fTULOXOS9ccQr3om+GcGRk4e+isrZWV8qQ==}
@@ -8216,6 +8224,8 @@ snapshots:
   pixelarticons@2.4.2(react@19.2.3):
     dependencies:
       react: 19.2.3
+
+  pixelfx@https://codeload.github.com/patch-gg/pixelfx/tar.gz/5294518ce7c72e48b6100a744596e0acf57f2826: {}
 
   pkce-challenge@5.0.1: {}
 
