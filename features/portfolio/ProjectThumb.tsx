@@ -1,4 +1,6 @@
+import cardStyles from "./Card.module.css";
 import styles from "./ProjectThumb.module.css";
+import { cn } from "@/utils/cn";
 import Link from "next/link";
 import ImageBox from "@/components/ImageBox";
 import ProjectTypeTag from "@/components/ProjectTypeTag";
@@ -23,7 +25,7 @@ export default function ProjectThumb({
       href={`${PATHS.PROJECTS}/${id}?type=toy`}
       prefetch={false}
       scroll={false}
-      className={styles.thumb}
+      className={cn(cardStyles.card, styles.thumb)}
     >
       <div className={styles.image}>
         {image && <ImageBox src={image} alt={title} isLink={false} />}

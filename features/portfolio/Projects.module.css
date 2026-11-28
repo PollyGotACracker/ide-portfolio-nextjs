@@ -1,5 +1,9 @@
 .projectList {
   display: flex;
   flex-direction: column;
-  row-gap: 30px;
+  row-gap: 32px;
+}
+
+.projectList > li {
+  min-width: 0;
 }

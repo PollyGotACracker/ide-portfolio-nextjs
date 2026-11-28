@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import styles from "./Heading.module.css";
+import { ChevronRight } from "pixelarticons/react";
 
 interface Props {
   className?: string;
@@ -11,7 +12,7 @@ interface Props {
 function H2({ className, id, icon, children }: Props) {
   return (
     <h2 className={cn(styles.heading, className)} id={id}>
-      {icon}
+      {icon ?? <ChevronRight className={styles.sectionIcon} aria-hidden="true" />}
       {children}
     </h2>
   );

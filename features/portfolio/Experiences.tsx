@@ -1,4 +1,6 @@
+import cardStyles from "./Card.module.css";
 import styles from "./Experiences.module.css";
+import { cn } from "@/utils/cn";
 import Anchor from "@/components/Anchor";
 import Heading from "@/components/Heading";
 import List from "@/components/List";
@@ -21,15 +23,13 @@ const IconStyles = { width: 16 };
 function Stacks({ stacks }: Pick<ExperienceType, "stacks">) {
   if (!stacks.length) return null;
   return (
-    <div className={styles.stackWrapper}>
-      <ul className={styles.stackList}>
-        {stacks.map((i) => (
-          <li className={styles.stack} key={i}>
-            {i}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className={styles.stackList}>
+      {stacks.map((i) => (
+        <li className={styles.stack} key={i}>
+          {i}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -67,25 +67,29 @@ export function ExperiencesUI({ data }: { data: ExperienceType[] }) {
       <ul className={styles.list}>
         {data.map((i) => (
           <li className={styles.item} key={i.start_at}>
-            <span
-              className={styles.range}
-            >{`${i.start_at} ~ ${i?.end_at ?? ``}`}</span>
-            <div className={styles.content}>
-              <div className={styles.roleWrapper}>
+            <div className={cn(cardStyles.card, styles.content)}>
+              <div className={cn(cardStyles.header, styles.roleWrapper)}>
                 <span
                   className={styles.role}
                 >{`${i.job_title} | ${i.position}`}</span>
                 <span className={styles.company}>{i.company}</span>
+                <span className={styles.range}>{`${i.start_at} ~ ${i?.end_at ?? ``}`}</span>
               </div>
-              <List className={styles.responsibilityList}>
-                {i.responsibilities?.map((j) => (
-                  <li key={j}>
-                    <Markdown>{j}</Markdown>
-                  </li>
-                ))}
-              </List>
-              <Stacks stacks={i.stacks} />
-              <Description description={i.description} />
+              <div className={styles.body}>
+                <div className={styles.overview}>
+                  <List className={styles.responsibilityList}>
+                    {i.responsibilities?.map((j) => (
+                      <li key={j}>
+                        <Markdown>{j}</Markdown>
+                      </li>
+                    ))}
+                  </List>
+                  <Stacks stacks={i.stacks} />
+                </div>
+                <div className={styles.details}>
+                  <Description description={i.description} />
+                </div>
+              </div>
               <Links links={i.links} />
             </div>
           </li>

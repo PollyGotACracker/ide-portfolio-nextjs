@@ -5,12 +5,45 @@
 }
 
 h2.heading {
-  justify-content: center;
+  justify-content: flex-start;
   font-size: var(--font-size-xl);
   font-weight: 700;
-  scroll-margin-top: 20px;
-  margin: 20px 0;
-  padding: 0 10px;
+  scroll-margin-top: 40px;
+  margin: 32px 0 20px;
+  padding: 0;
+}
+
+.sectionIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+h2.heading::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  margin-left: 12px;
+  border-top: 1px solid var(--border-color-secondary);
+  border-bottom: 1px solid var(--border-color-secondary);
+  opacity: 0.5;
+}
+
+:global([data-portfolio-document]) .sectionIcon,
+:global([data-portfolio-document]) h2.heading::after {
+  display: none;
+}
+
+@media print {
+  .sectionIcon,
+  h2.heading::after {
+    display: none;
+  }
+
+  h2.heading {
+    margin: 24px 0 12px;
+    break-after: avoid;
+  }
 }
 
 h3.heading {

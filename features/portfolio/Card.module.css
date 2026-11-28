@@ -1,0 +1,43 @@
+.card {
+  border: 1px solid var(--border-color-secondary);
+  /* 페이지 배경 효과가 비치지 않도록 main 배경색 위에 카드 색을 겹침 */
+  background: linear-gradient(var(--background-card), var(--background-card))
+    var(--background-main);
+  box-shadow: 4px 4px 0 rgba(var(--alpha-rgb), 0.06);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color-secondary);
+  background: rgba(var(--alpha-rgb), 0.035);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 14px;
+  }
+}
+
+:global([data-portfolio-document]) .card {
+  box-shadow: none;
+}
+
+:global([data-portfolio-document]) .header {
+  padding: 8px 0;
+  background: none;
+  border-bottom: 1px solid #bbb;
+}
+
+@media print {
+  .card {
+    box-shadow: none;
+  }
+
+  .header {
+    background: none;
+  }
+}

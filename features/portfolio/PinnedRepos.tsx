@@ -1,6 +1,8 @@
 import { getPinnedRepos } from "@/apis/github";
 import { PinnedRepo } from "@/types/Github";
+import cardStyles from "./Card.module.css";
 import styles from "./PinnedRepos.module.css";
+import { cn } from "@/utils/cn";
 import { HOME_HEADINGS } from "@/constants/label";
 import Heading from "@/components/Heading";
 import { Github } from "pixelarticons/react";
@@ -25,7 +27,7 @@ export function PinnedReposUI({ data }: { data: PinnedRepo[] }) {
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.repoCard}
+              className={cn(cardStyles.card, styles.repoCard)}
             >
               <span className={styles.repoName}>
                 <Github {...IconStyles} />

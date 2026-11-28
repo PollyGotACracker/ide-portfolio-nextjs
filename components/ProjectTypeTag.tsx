@@ -1,6 +1,5 @@
 import styles from "./ProjectTypeTag.module.css";
 import { ProjectTypeValue } from "@/types/Data";
-import { cn } from "@/utils/cn";
 
 const TYPE_LABELS: Record<ProjectTypeValue, string> = {
   team: "팀",
@@ -12,7 +11,7 @@ const TYPE_LABELS: Record<ProjectTypeValue, string> = {
 
 export default function ProjectTypeTag({ type }: { type: ProjectTypeValue }) {
   return (
-    <span className={cn(styles.typeTag, styles[type])}>
+    <span className={styles.typeTag}>
       {TYPE_LABELS[type]}
     </span>
   );

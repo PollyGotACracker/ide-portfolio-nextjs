@@ -1,3 +1,4 @@
+import cardStyles from "./Card.module.css";
 import styles from "./Project.module.css";
 import Markdown from "@/components/Markdown";
 import Heading from "@/components/Heading";
@@ -9,12 +10,13 @@ import Anchor from "@/components/Anchor";
 import { Github } from "pixelarticons/react";
 import { Monitor } from "pixelarticons/react";
 import { Notebook } from "pixelarticons/react";
+import { Calendar } from "pixelarticons/react";
 import { cn } from "@/utils/cn";
 
 interface ProjectProps {
   /** 프로젝트 데이터 */
   data: ProjectType;
-  /** border-radius, box-shadow, background 유무 */
+  /** 카드 테두리와 배경 유무 */
   hasStyle?: boolean;
   /** 제목 유무 */
   hasTitle?: boolean;
@@ -28,29 +30,41 @@ export default function Project({
   hasTitle = true,
 }: ProjectProps) {
   return (
-    <div className={cn(styles.project, hasStyle && styles.hasStyle)}>
-      <div className={styles.titleWrapper}>
-        {hasTitle && (
+    <div
+      className={cn(
+        styles.project,
+        hasStyle && cardStyles.card,
+        hasStyle && styles.hasStyle,
+      )}
+    >
+      {hasTitle && (
+        <div className={cn(cardStyles.header, styles.titleWrapper)}>
           <Heading.H3 className={styles.title}>{data.title}</Heading.H3>
-        )}
-        <div className={styles.metaRow}>
           <ProjectTypeTag type={data.type} />
-          <DateRange startAt={data.start_at} endAt={data?.end_at} />
+          <DateRange startAt={data.start_at} endAt={data.end_at} />
+        </div>
+      )}
+      {(data.repo_url || data.site_url) && (
+        <div className={styles.projectLinks}>
+          <RepoLink repoUrl={data.repo_url} />
+          <SiteLink siteUrl={data.site_url} isActive={data.is_active} />
+        </div>
+      )}
+      <div className={styles.content}>
+        <div className={styles.overview}>
+          <ImageGrid images={data.images} />
+          <StackList stacks={data.stacks} />
+        </div>
+        <div className={styles.details}>
+          <FeatureList features={data.features} />
         </div>
       </div>
-      <ImageGrid images={data?.images} />
-      <div className={styles.content}>
-        <RepoLink repoUrl={data?.repo_url} />
-        <SiteLink siteUrl={data?.site_url} isActive={data?.is_active} />
-        <StackList stacks={data.stacks} />
-        <FeatureList features={data.features} />
-        <ExtraLinks links={data?.links} />
-      </div>
+      <ExtraLinks links={data.links} />
     </div>
   );
 }
 
-function DateRange({
+export function DateRange({
   startAt,
   endAt,
 }: {
@@ -58,10 +72,9 @@ function DateRange({
   endAt?: ProjectType["end_at"];
 }) {
   return (
-    <div className={styles.rangeWrapper}>
-      <span className={styles.range}>
-        {`${startAt}${endAt ? ` ~ ${endAt}` : ``}`}
-      </span>
+    <div className={cn(styles.textWrapper, styles.range)}>
+      <Calendar width={16} height={16} aria-hidden="true" />
+      <span>{`${startAt}${endAt ? ` ~ ${endAt}` : ``}`}</span>
     </div>
   );
 }
@@ -78,7 +91,7 @@ function RepoLink({ repoUrl }: { repoUrl?: ProjectType["repo_url"] }) {
 }
 
 function ImageGrid({ images }: Pick<ProjectType, "images">) {
-  if (images)
+  if (images?.length)
     return (
       <div className={styles.imageGrid}>
         {images?.map((i) => (
@@ -154,7 +167,7 @@ function FeatureList({ features }: Pick<ProjectType, "features">) {
 }
 
 function ExtraLinks({ links }: Pick<ProjectType, "links">) {
-  if (links)
+  if (links?.length)
     return (
       <ul className={styles.extraLinkList}>
         {links?.map((i) => (

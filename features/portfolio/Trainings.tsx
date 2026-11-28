@@ -1,4 +1,6 @@
+import cardStyles from "./Card.module.css";
 import styles from "./Trainings.module.css";
+import { cn } from "@/utils/cn";
 import Anchor from "@/components/Anchor";
 import Heading from "@/components/Heading";
 import List from "@/components/List";
@@ -38,13 +40,11 @@ export function TrainingsUI({ data }: { data: TrainingType[] }) {
       <ul className={styles.list}>
         {data.map((i) => (
           <li className={styles.item} key={i.start_at}>
-            <span
-              className={styles.range}
-            >{`${i.start_at} ~ ${i?.end_at ?? ``}`}</span>
-            <div className={styles.content}>
-              <div className={styles.nameWrapper}>
+            <div className={cn(cardStyles.card, styles.content)}>
+              <div className={cn(cardStyles.header, styles.nameWrapper)}>
                 <span className={styles.name}>{i.name}</span>
                 <span className={styles.institution}>{i.institution}</span>
+                <span className={styles.range}>{`${i.start_at} ~ ${i?.end_at ?? ``}`}</span>
               </div>
               {i?.description && (
                 <List className={styles.descList}>

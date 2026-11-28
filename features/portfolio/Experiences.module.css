@@ -1,106 +1,174 @@
 .list {
-  display: flex;
-  flex-direction: column;
-  row-gap: 20px;
+  display: grid;
+  gap: 28px;
 }
 
 .item {
-  display: flex;
-  flex-direction: column;
-  row-gap: 5px;
+  min-width: 0;
 }
 
 .range {
+  margin-left: auto;
+  white-space: nowrap;
   font-size: 0.9rem;
-  word-break: keep-all;
-  margin-right: 15px;
+  opacity: 0.8;
 }
 
-.content {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--background-card);
-  box-shadow: var(--card-shadow);
-}
-
-.roleWrapper {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 10px 15px;
-  gap: 5px 10px;
+.role {
+  font-weight: 600;
 }
 
 .company {
-  margin-left: auto;
-  word-break: keep-all;
-  opacity: 0.8;
   font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.overview {
+  padding: 20px;
+  border-right: 1px solid var(--border-color-secondary);
+  min-width: 0;
+}
+
+.details {
+  padding: 20px;
+  min-width: 0;
 }
 
 .responsibilityList {
-  padding: 10px 10px;
-  padding-bottom: 15px;
-  border-top: 1px solid var(--border-color);
-}
-
-.stackWrapper {
-  padding: 10px;
-  border-top: 1px solid var(--border-color);
+  margin-bottom: 20px;
 }
 
 .stackList {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 10px;
+  gap: 8px;
 }
 
 .stack {
   font-size: 0.9rem;
-  white-space: nowrap;
-  background-color: rgba(var(--alpha-rgb), 0.08);
-  border-radius: 3px;
-  padding: 0 10px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color-secondary);
+  overflow-wrap: anywhere;
 }
 
-.descriptionList {
-  padding: 10px;
-  border-top: 1px solid var(--border-color);
+.descriptionList > li {
+  padding: 0 0 12px;
+}
+
+.descriptionList > li + li {
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color-secondary);
 }
 
 .linkList {
   display: flex;
   flex-direction: column;
-  padding: 10px;
-  row-gap: 5px;
-  border-top: 1px solid var(--border-color);
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 2px solid var(--border-color-secondary);
 }
 
 .textWrapper {
-  display: inline-flex;
-  align-items: center;
-  column-gap: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.6;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .textWrapper > svg {
   flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: calc((1.6em - 16px) / 2);
 }
 
-.linkWrapper {
-  display: flex;
-  align-items: center;
-  column-gap: 6px;
+@media (max-width: 768px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roleWrapper,
+  .overview,
+  .details {
+    padding: 14px;
+  }
+
+  .overview {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color-secondary);
+  }
 }
 
-.link {
-  color: var(--color-anchor);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
-  word-break: break-all;
+:global([data-portfolio-document]) .content {
+  border: 0;
+  background: none;
 }
 
-.link:hover,
-.link:focus {
-  border-color: var(--color-anchor);
+:global([data-portfolio-document]) .roleWrapper {
+  padding: 8px 0;
+  border-bottom: 1px solid #bbb;
 }
+
+:global([data-portfolio-document]) .body {
+  display: block;
+}
+
+:global([data-portfolio-document]) .overview,
+:global([data-portfolio-document]) .details {
+  padding: 6px 0;
+  border: 0;
+}
+
+:global([data-portfolio-document]) .responsibilityList {
+  margin-bottom: 8px;
+}
+
+:global([data-portfolio-document]) .stack {
+  border: 1px solid #ccc;
+  padding: 1px 6px;
+}
+
+:global([data-portfolio-document]) .descriptionList > li {
+  padding: 4px 0;
+  border: 0;
+}
+
+:global([data-portfolio-document]) .linkList {
+  border-top: 1px solid #bbb;
+  margin-top: 6px;
+  padding: 8px 0;
+}
+
+@media print {
+  .content,
+  .roleWrapper,
+  .overview,
+  .descriptionList > li,
+  .linkList,
+  .stack {
+    border: 0;
+    background: none;
+  }
+
+  .body {
+    display: block;
+  }
+
+  .roleWrapper,
+  .overview,
+  .details {
+    padding: 6px 0;
+  }
+
+  .roleWrapper {
+    break-after: avoid;
+  }
+}
+

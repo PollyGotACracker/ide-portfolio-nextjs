@@ -7,7 +7,8 @@ import {
   DialogStickyHeader,
   DialogTitle,
 } from "@/components/Dialog";
-import Project from "@/features/portfolio/Project";
+import Project, { DateRange } from "@/features/portfolio/Project";
+import ProjectTypeTag from "@/components/ProjectTypeTag";
 import { ProjectType } from "@/types/Data";
 
 export default function ProjectDialog({ project }: { project: ProjectType }) {
@@ -15,13 +16,17 @@ export default function ProjectDialog({ project }: { project: ProjectType }) {
   return (
     <Dialog open={true} onOpenChange={() => router.back()}>
       <DialogContent
-        className="sm:max-w-2xl max-h-[90dvh] flex flex-col p-0 gap-0"
+        className="sm:max-w-4xl max-h-[90dvh] flex flex-col rounded-none border-2 p-0 gap-0"
         showCloseButton={false}
       >
         <DialogStickyHeader>
-          <DialogTitle>{project.title}</DialogTitle>
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            <DialogTitle>{project.title}</DialogTitle>
+            <ProjectTypeTag type={project.type} />
+            <DateRange startAt={project.start_at} endAt={project.end_at} />
+          </div>
         </DialogStickyHeader>
-        <div className="scrollbar overflow-y-auto flex-1 p-6">
+        <div className="scrollbar overflow-y-auto min-h-0 min-w-0 flex-1 p-3 sm:p-6">
           <Project data={project} hasStyle={false} hasTitle={false} />
         </div>
       </DialogContent>

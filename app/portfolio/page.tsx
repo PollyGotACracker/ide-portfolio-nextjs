@@ -17,8 +17,8 @@ export default async function Portfolio() {
   }
 
   return (
-    <main className={styles.printPage}>
-      <Main scroller={false} />
+    <main className={styles.printPage} data-portfolio-document>
+      <Main scroller={false} document />
       <Experiences />
       <Projects />
       <Trainings />
