@@ -14,7 +14,7 @@
 }
 
 .title {
-  font-family: var(--font-pixelify-sans);
+  font-family: var(--font-vt323);
   max-width: 100%;
   min-width: 0;
   text-align: center;
@@ -35,7 +35,8 @@ button.historyButton,
 button.toggleButton {
   width: 26px;
   height: 26px;
-  font-size: 1.2rem;
+  /* 20px 아이콘이 줄어들지 않도록 ButtonChip 기본 여백(5px)을 줄임 */
+  padding: 3px;
   display: flex;
   justify-content: center;
   align-items: center;

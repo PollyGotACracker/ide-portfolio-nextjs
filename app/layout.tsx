@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Noto_Sans, Pixelify_Sans } from "next/font/google";
+import { Noto_Sans, VT323 } from "next/font/google";
 import { cookies } from "next/headers";
 import CONFIG from "@/constants/config";
 import ThemeProvider from "@/providers/ThemeProvider";
 import FontSizeProvider from "@/providers/FontSizeProvider";
 import PanelProvider from "@/providers/PanelProvider";
+import ClickEffect from "@/components/ClickEffect";
 import "@/styles/globals.css";
 import "@vscode/codicons/dist/codicon.css";
 import { cn } from "@/utils/cn";
@@ -18,8 +19,9 @@ const notoSans = Noto_Sans({
   variable: "--font-noto-sans",
   subsets: ["latin"],
 });
-const pixelifySans = Pixelify_Sans({
-  variable: "--font-pixelify-sans",
+const vt323 = VT323({
+  variable: "--font-vt323",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -58,7 +60,7 @@ export default async function RootLayout({
     <html
       lang="ko"
       suppressHydrationWarning
-      className={cn(pixelifySans.variable, initialDark && "dark")}
+      className={cn(vt323.variable, initialDark && "dark")}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: codeToRunOnClient }} />
@@ -67,6 +69,7 @@ export default async function RootLayout({
         <ThemeProvider initialDark={initialDark}>
           <FontSizeProvider initialLarge={initialLarge}>
             <PanelProvider>{children}</PanelProvider>
+            <ClickEffect />
           </FontSizeProvider>
         </ThemeProvider>
       </body>
