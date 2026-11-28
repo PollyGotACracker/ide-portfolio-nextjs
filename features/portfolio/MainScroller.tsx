@@ -8,7 +8,9 @@ export default function MainScroller() {
     const element = document.querySelector("[id]");
     if (element) {
       element.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
         block: "start",
         inline: "nearest",
       });
@@ -16,7 +18,12 @@ export default function MainScroller() {
   };
 
   return (
-    <button onClick={onClick} className={styles.chevron}>
+    <button
+      type="button"
+      aria-label="다음 섹션으로 이동"
+      onClick={onClick}
+      className={styles.chevron}
+    >
       <ArrowBigDown />
     </button>
   );

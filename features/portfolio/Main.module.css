@@ -1,146 +1,310 @@
-.section {
+﻿.section {
   position: relative;
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 4rem;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  padding: 8px 5px 56px;
   margin-bottom: var(--main-padding-bottom);
 }
-
-.heroContent {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  z-index: 1;
-  --skill-color-rgb: var(--alpha-rgb);
-}
-
-.heroContent:after {
-  display: var(--hero-glow-display, block);
-  content: "";
-  position: absolute;
-  width: 50%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  transform: translateX(-30%);
-  border-radius: 50%;
+/* 메인 페이지 고정 배경: MainLayoutInner의 레이아웃 변수로 main 영역에 맞춤 */
+.backdrop {
+  position: fixed;
+  top: calc(var(--header-size) * 2);
+  left: 0;
+  width: 100%;
+  height: calc(
+    100% - (var(--header-size) * 2) - var(--footer-size) - var(--bottom-height)
+  );
   z-index: -1;
-  opacity: 0.3;
-  background-color: rgba(var(--skill-color-rgb), 0.3);
-  box-shadow:
-    0 0 10px 0 rgba(var(--skill-color-rgb), 1),
-    0 0 20px 0 rgba(var(--skill-color-rgb), 1),
-    0 0 30px 0 rgba(var(--skill-color-rgb), 1);
-  transition:
-    background-color 0.2s ease-in-out,
-    box-shadow 0.2s ease-in-out;
 }
-
-.avatarWrapper {
-  width: 60px;
-  height: 60px;
-  flex-shrink: 1;
+@media (min-width: 769px) {
+  .backdrop {
+    width: calc(100% - var(--side-width));
+  }
+}
+.profileWindow {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  color: var(--item-color-active);
+  background: var(--background-main);
+  border: 4px solid var(--item-color-active);
+  box-shadow: 6px 6px 0 var(--border-color-secondary);
+}
+.windowTitle {
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-.heroEyebrow {
-  font-weight: 500;
+  justify-content: space-between;
+  padding: 8px 20px;
+  color: var(--background-main);
+  background: var(--item-color-active);
+  font-family: var(--font-vt323), monospace;
+  font-size: var(--font-size-lg);
   letter-spacing: 0.12em;
-  color: rgba(var(--alpha-rgb), 0.4);
-  text-transform: uppercase;
-  margin-bottom: 1rem;
 }
-
+.heroContent {
+  padding: 28px 32px 20px;
+  min-width: 0;
+}
+.heroEyebrow,
+.skillsTitle {
+  font-family: var(--font-vt323), monospace;
+  font-size: var(--font-size-lg);
+  letter-spacing: 0.06em;
+}
+.heroEyebrow {
+  font-size: var(--font-size-xl);
+  margin-bottom: 8px;
+}
 .heroName {
+  font-family: var(--font-vt323), var(--font-noto-sans), sans-serif;
   font-size: var(--font-size-xxl);
   font-weight: 500;
-  margin: 0 0 1.25rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  margin: 0 0 24px;
 }
-
+.cursor {
+  animation: cursor 1s steps(2, jump-none) infinite;
+}
+.skillsTitle {
+  margin: 0 0 12px;
+  font-weight: 500;
+}
 .skillIcons {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-
 .skillIcon {
-  width: 18px;
-  height: 18px;
-  opacity: 0.55;
-  filter: saturate(0);
-}
-
-.heroSide {
-  border-left: 0.5px solid rgba(var(--alpha-rgb), 0.12);
-  padding-left: 2rem;
-}
-
-.metaList {
-  margin: 0 0 1.75rem;
-}
-
-.metaListRow {
-  display: flex;
-  column-gap: 5px;
-  align-items: end;
-  padding: 8px 0;
-  border-bottom: 0.5px dashed rgba(var(--alpha-rgb), 0.15);
-  font-size: var(--font-size-sm);
-}
-.metaListRow > *:last-child {
-  margin-left: auto;
-}
-
-.metaListRowLast {
-  border-bottom: none;
-}
-
-.metaListLabel {
-  color: rgba(var(--alpha-rgb), 0.4);
-  font-size: var(--font-size-sm);
-  margin: 0;
-}
-
-.metaListValue {
-  color: rgba(var(--alpha-rgb), 0.9);
-  margin: 0;
-  text-align: right;
-}
-
-.linkWrapper {
   display: inline-flex;
   align-items: center;
-  column-gap: 3px;
+  gap: 6px;
+  min-width: 0;
+  color: inherit;
+  font-size: var(--font-size-sm);
 }
-
+.skillIcon svg {
+  width: 18px;
+  height: 18px;
+}
+.skillName {
+  overflow-wrap: anywhere;
+}
+.link:focus-visible {
+  outline: 2px solid var(--color-anchor);
+  outline-offset: 4px;
+}
+.heroSide {
+  border-top: 2px dashed var(--border-color-secondary);
+  margin: 0 32px;
+  padding: 16px 0 20px;
+}
+.metaList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.metaListRow {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 4px 8px;
+  align-items: center;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+}
+.metaListLabel,
+.metaListValue {
+  margin: 0;
+  min-width: 0;
+}
+.metaListLabel {
+  font-family: var(--font-vt323), monospace;
+  font-size: var(--font-size-lg);
+}
+.metaListValue {
+  grid-column: 2;
+}
+.linkWrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.linkWrapper img,
+.linkWrapper svg {
+  flex-shrink: 0;
+}
 .link {
-  border-bottom: 1px solid transparent;
-  transition: border-bottom 0.3s ease;
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
 }
-
 .link:hover {
-  border-bottom: 1px solid rgba(var(--alpha-rgb), 0.4);
+  text-decoration: underline;
+}
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 768px) {
   .section {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
-    align-items: start;
-    gap: 0 2rem;
+    padding: 4px 4px 44px;
   }
-
+  .profileWindow {
+    border-width: 3px;
+    box-shadow: 4px 4px 0 var(--border-color-secondary);
+  }
+  .windowTitle {
+    padding: 5px 12px;
+  }
   .heroContent {
-    align-self: center;
+    padding: 14px 12px 12px;
   }
-
+  .heroEyebrow {
+    margin-bottom: 4px;
+  }
+  .heroName {
+    margin-bottom: 16px;
+  }
+  .skillsTitle {
+    margin-bottom: 8px;
+  }
+  .skillIcons {
+    gap: 10px 12px;
+  }
   .heroSide {
-    border-left: none;
-    padding-left: 0;
+    margin: 0 12px;
+    padding: 10px 0 12px;
+  }
+  .metaList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .metaListRow {
+    grid-template-columns: 16px auto minmax(0, 1fr);
+    gap: 4px;
+  }
+  .metaListRow > svg {
+    width: 16px;
+  }
+  .metaListValue {
+    grid-column: auto;
+  }
+  .linkWrapper {
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+.section.document {
+  display: block;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.document .profileWindow {
+  max-width: none;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.document .windowTitle,
+.document .cursor {
+  display: none;
+}
+.document .heroContent {
+  padding: 0;
+}
+.document .heroName,
+.document .heroEyebrow,
+.document .skillsTitle,
+.document .metaListLabel {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+.document .heroName {
+  margin-bottom: 16px;
+}
+/* 픽셀 폰트용으로 키운 크기를 portfolio 문서에서는 본문 크기로 되돌림 */
+.document .heroEyebrow {
+  font-size: var(--font-size);
+}
+.document .skillsTitle,
+.document .metaListLabel {
+  font-size: var(--font-size-sm);
+}
+.document .heroSide {
+  border: 0;
+  margin: 0;
+  padding: 16px 0 0;
+}
+.document .metaList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.document .metaListRow {
+  grid-template-columns: 20px 56px minmax(0, 1fr);
+  gap: 8px;
+}
+.document .metaListValue {
+  grid-column: 3;
+}
+.document .link {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+@media print {
+  .section {
+    --background-main: white;
+    --item-color-active: #202020;
+    --color-anchor: #202020;
+    display: block;
+    padding: 0 0 12px;
+    break-inside: avoid;
+  }
+  .profileWindow {
+    max-width: none;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .heroContent {
+    padding: 0 0 12px;
+  }
+  .heroName {
+    margin-bottom: 12px;
+  }
+  .skillIcons {
+    gap: 8px 16px;
+  }
+  .heroSide {
+    border: 0;
+    margin: 0;
+    padding: 8px 0;
+  }
+  .metaList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metaListRow {
+    grid-template-columns: 16px minmax(0, 1fr);
+  }
+  .metaListValue {
+    grid-column: 2;
+  }
+  .windowTitle,
+  .cursor {
+    display: none;
   }
 }

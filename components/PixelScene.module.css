@@ -1,0 +1,14 @@
+.canvas {
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+  /* 스크립트 실행 전 첫 프레임: 효과 픽셀 1920x720을 PIXEL_SIZE(2)배로 표시 */
+  background: url("/images/hero/starfield.png") left top / 3840px 1440px
+    no-repeat;
+}
+
+@media print {
+  .canvas {
+    display: none;
+  }
+}

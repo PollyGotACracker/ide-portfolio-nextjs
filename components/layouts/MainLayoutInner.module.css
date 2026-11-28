@@ -154,6 +154,8 @@
   padding: var(--main-padding-top) var(--main-padding-side)
     var(--main-padding-bottom);
   overflow-y: auto;
+  /* 페이지 고정 배경(z-index: -1)이 main 배경색 위, 콘텐츠 아래에 표시되도록 쌓임 맥락 생성 */
+  isolation: isolate;
   background-color: var(--background-main);
   /* scroll snap */
   scroll-snap-type: y proximity;

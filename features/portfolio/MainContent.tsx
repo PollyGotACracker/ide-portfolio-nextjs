@@ -1,5 +1,3 @@
-"use client";
-
 import styles from "./Main.module.css";
 import CONFIG from "@/constants/config";
 import { SiHtml5 } from "react-icons/si";
@@ -17,32 +15,24 @@ import { ProfileType } from "@/types/Data";
 const nameAlt = CONFIG.NEXT_PUBLIC_NAME_ALT;
 
 export default function MainContent({ data }: { data: ProfileType }) {
-  function changeCircleToSkillColor(e: React.MouseEvent<HTMLDivElement>) {
-    const hero = e.currentTarget.closest(
-      `.${styles.heroContent}`,
-    ) as HTMLElement;
-    const skill = e.currentTarget.getAttribute("data-skill");
-    if (skill && hero) {
-      hero.style.setProperty("--skill-color-rgb", iconColorMap[skill]);
-    }
-  }
-
   return (
     <div className={styles.heroContent}>
       <div className={styles.heroEyebrow}>Frontend Developer</div>
-      <h1 className={styles.heroName}>{nameAlt}</h1>
-      <div className={styles.skillIcons}>
+      <h1 className={styles.heroName}>
+        {nameAlt}
+        <span className={styles.cursor} aria-hidden="true">
+          _
+        </span>
+      </h1>
+      <h2 className={styles.skillsTitle}>TECH STACK</h2>
+      <ul className={styles.skillIcons}>
         {data.skills.map((skill) => (
-          <div
-            key={skill}
-            className={styles.skillIcon}
-            data-skill={skill}
-            onPointerEnter={changeCircleToSkillColor}
-          >
-            {iconMap[skill]}
-          </div>
+          <li key={skill} className={styles.skillIcon} data-skill={skill}>
+            <span aria-hidden="true">{iconMap[skill]}</span>
+            <span className={styles.skillName}>{skill}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -60,17 +50,4 @@ const iconMap: Record<string, React.ReactNode> = {
   "React-Query": <SiReactquery />,
   MSW: <SiMockserviceworker />,
   Jest: <SiJest />,
-};
-
-const iconColorMap: Record<string, string> = {
-  HTML: "228, 77, 38",
-  CSS: "102, 51, 153",
-  JavaScript: "247, 223, 30",
-  TypeScript: "49, 120, 198",
-  React: "97, 218, 251",
-  "Next.js": "0, 0, 0",
-  Axios: "90, 41, 228",
-  "React-Query": "255, 65, 84",
-  MSW: "255, 106, 51",
-  Jest: "194, 19, 37",
 };

@@ -5,6 +5,8 @@ import {
   renderFrames,
 } from "../node_modules/pixelfx/tools/lib/fxlib.mjs";
 import { encodePNG } from "../node_modules/pixelfx/tools/lib/png.mjs";
+import { composite, createFrame } from "pixelfx";
+import { createStarTiles } from "../utils/starfield.mjs";
 
 const output = new URL("../public/images/hero/", import.meta.url);
 mkdirSync(output, { recursive: true });
@@ -25,6 +27,19 @@ for (const [id, name] of [["pickups/collect-burst", "click"]]) {
   assert(pixels.some((value) => value > 0));
   writeFileSync(new URL(`${name}.png`, output), encodePNG(w * n, h, pixels));
   console.log(`${name}: ${n} frames, ${w}x${h}`);
+}
+
+// 별 배경 첫 프레임: PixelScene이 그리기 전까지 CSS 배경으로 표시하며, 화면 3840x1440 CSS 픽셀까지 덮도록 타일 6x4장 크기로 생성
+{
+  const w = 320 * 6;
+  const h = 180 * 4;
+  const frame = createFrame(w, h);
+  createStarTiles(w, h).forEach((tile) => tile.draw(frame));
+  const pixels = new Uint8ClampedArray(w * h * 4);
+  composite(frame, pixels, null);
+  assert(pixels.some((value) => value > 0));
+  writeFileSync(new URL("starfield.png", output), encodePNG(w, h, pixels));
+  console.log(`starfield: ${w}x${h}`);
 }
 
 copyFileSync(

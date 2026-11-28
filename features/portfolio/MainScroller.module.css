@@ -1,6 +1,6 @@
 .chevron {
   position: absolute;
-  bottom: 10%;
+  bottom: 1rem;
   left: 50%;
   width: 50px;
   height: 50px;
@@ -29,7 +29,7 @@
   right: 0;
   background-color: rgba(var(--alpha-rgb), 0.4);
   z-index: -1;
-  border-radius: 50%;
+  border-radius: 0;
   animation-name: pulse;
   animation-duration: 1.6s;
   animation-timing-function: ease-in-out;
@@ -61,5 +61,25 @@
 @media (max-width: 768px) {
   .chevron svg {
     font-size: 16px;
+  }
+}
+
+.chevron:focus-visible {
+  outline: 2px solid var(--color-anchor);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .chevron:after {
+    animation: none;
+  }
+  .chevron:after {
+    display: none;
+  }
+}
+@media print {
+  .chevron {
+    display: none;
   }
 }
