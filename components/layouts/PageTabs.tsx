@@ -111,7 +111,7 @@ function DownloadLink() {
     <a
       className={cn(buttonChipStyles.button, styles.download)}
       href={`${PAGES.FILES.param}${portfolio.separator}${portfolio.id}`}
-      title="Download Portfolio"
+      title="포트폴리오 다운로드"
       download
     >
       <Download width={20} />

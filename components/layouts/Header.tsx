@@ -6,12 +6,15 @@ import { usePanel } from "@/providers/PanelProvider";
 import CONFIG from "@/constants/config";
 import { checkWindows } from "@/utils/checker";
 import ButtonChip from "@/components/ButtonChip";
-import Codicon from "@/components/Codicon";
+import { ArrowLeftBox, ArrowRightBox } from "pixelarticons/react";
+import LayoutPanel from "@/components/svgs/LayoutPanel";
+import LayoutSidebarRight from "@/components/svgs/LayoutSidebarRight";
 import { cn } from "@/utils/cn";
 
 const subscribe = () => () => {};
 const getSnapshot = () => checkWindows();
 const getServerSnapshot = () => undefined;
+const ICON_SIZE = { width: 20, height: 20 };
 
 export default function Header() {
   const { toggleBottom, toggleSide, goHome, goBack, goForward } = usePanel();
@@ -34,14 +37,14 @@ export default function Header() {
           onClick={goBack}
           title={`Go Back (${TITLE_GO_BACK})`}
         >
-          <Codicon name="arrow-left" className={styles.icon} />
+          <ArrowLeftBox {...ICON_SIZE} />
         </ButtonChip>
         <ButtonChip
           className={styles.historyButton}
           onClick={goForward}
           title={`Go Forward (${TITLE_GO_FOR})`}
         >
-          <Codicon name="arrow-right" className={styles.icon} />
+          <ArrowRightBox {...ICON_SIZE} />
         </ButtonChip>
       </div>
       <ButtonChip className={styles.title} onClick={goHome}>
@@ -53,14 +56,14 @@ export default function Header() {
           onClick={toggleBottom}
           title={`Toggle Panel (${TITLE_BOTTOM})`}
         >
-          <Codicon name="layout-panel" className={styles.icon} />
+          <LayoutPanel {...ICON_SIZE} />
         </ButtonChip>
         <ButtonChip
           className={cn(styles.toggleButton, styles.right)}
           onClick={toggleSide}
           title={`Toggle Side Bar (${TITLE_SIDE})`}
         >
-          <Codicon name="layout-sidebar-right" className={styles.icon} />
+          <LayoutSidebarRight {...ICON_SIZE} />
         </ButtonChip>
       </div>
     </header>
