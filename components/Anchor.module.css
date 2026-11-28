@@ -31,3 +31,7 @@
   color: var(--foreground);
   flex-shrink: 0;
 }
+
+:global([data-portfolio-document]) .anchor {
+  text-decoration-color: currentColor;
+}

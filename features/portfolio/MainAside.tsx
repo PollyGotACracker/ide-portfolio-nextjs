@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ProfileType } from "@/types/Data";
 import type { User } from "@/types/Github";
 import CONFIG from "@/constants/config";
-import { cn } from "@/utils/cn";
 import { Mail } from "pixelarticons/react";
 import { Github } from "pixelarticons/react";
 import { ExternalLink } from "pixelarticons/react";
@@ -21,13 +20,15 @@ export default function MainAside({ data }: { data: User & ProfileType }) {
             label: "Email",
             value: (
               <div className={styles.linkWrapper}>
-                <Link
-                  className={styles.link}
-                  href={`mailto:${email}`}
-                  prefetch={false}
-                >
-                  {email}
-                </Link>
+                <span>
+                  <Link
+                    className={styles.link}
+                    href={`mailto:${email}`}
+                    prefetch={false}
+                  >
+                    {email}
+                  </Link>
+                </span>
               </div>
             ),
           },
@@ -42,14 +43,16 @@ export default function MainAside({ data }: { data: User & ProfileType }) {
                   width={16}
                   height={16}
                 />
-                <Link
-                  className={styles.link}
-                  href={data.html_url}
-                  target="_blank"
-                  prefetch={false}
-                >
-                  {data.login}
-                </Link>
+                <span>
+                  <Link
+                    className={styles.link}
+                    href={data.html_url}
+                    target="_blank"
+                    prefetch={false}
+                  >
+                    {data.login}
+                  </Link>
+                </span>
                 <ExternalLink width={16} />
               </div>
             ),
@@ -69,13 +72,10 @@ type MetaItem = {
 function MetaList({ items }: { items: MetaItem[] }) {
   return (
     <dl className={styles.metaList}>
-      {items.map((item, i) => (
+      {items.map((item) => (
         <div
           key={item.label}
-          className={cn(
-            styles.metaListRow,
-            i === items.length - 1 && styles.metaListRowLast,
-          )}
+          className={styles.metaListRow}
         >
           {item.icon}
           <dt className={styles.metaListLabel}>{item.label}</dt>

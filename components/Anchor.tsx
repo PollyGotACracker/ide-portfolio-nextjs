@@ -19,19 +19,19 @@ export default function Anchor({
     return <span className={styles.inactive}>{children}</span>;
 
   const isExternal = typeof href === "string" && href.startsWith("http");
+  // flex/grid 부모 안에서도 링크가 inline으로 남아 글자 영역만 클릭되도록 span으로 감쌈
   return (
-    <Link
-      href={href}
-      prefetch={false}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      className={cn(styles.anchor, className)}
-      {...props}
-    >
-      {children}
-      {/* {href && isExternal && showIcon && (
-        <ExternalLink width={16} />
-      )} */}
-    </Link>
+    <span>
+      <Link
+        href={href}
+        prefetch={false}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+        className={cn(styles.anchor, className)}
+        {...props}
+      >
+        {children}
+      </Link>
+    </span>
   );
 }

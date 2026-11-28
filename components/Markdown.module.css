@@ -65,3 +65,6 @@
   padding-left: 1em;
   margin: 0.8em 0;
 }
+:global([data-portfolio-document]) .markdown a {
+  border-color: currentColor;
+}
