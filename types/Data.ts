@@ -32,6 +32,8 @@ export interface ProfileType {
 
 export type LinkType = { label: string; url?: string };
 /* 프로젝트 */
+// title: 데이터 로드 시 url 문서의 <title>로 기본 지정
+export type ProjectLinkType = { url: string; title?: string };
 export type ProjectTypeValue =
   | "team"
   | "personal"
@@ -49,7 +51,7 @@ export interface ProjectType {
   images?: string[];
   stacks: string[];
   features: { title: string; details?: string[] }[]; // markdown
-  links?: LinkType[];
+  links?: ProjectLinkType[];
 }
 
 /* 경력 */

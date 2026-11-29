@@ -171,9 +171,9 @@ function ExtraLinks({ links }: Pick<ProjectType, "links">) {
     return (
       <ul className={styles.extraLinkList}>
         {links?.map((i) => (
-          <li className={styles.textWrapper} key={i.label}>
+          <li className={styles.textWrapper} key={i.url}>
             <Notebook {...IconStyles} />
-            <Anchor href={i.url}>{i.label}</Anchor>
+            <Anchor href={i.url}>{i.title ?? i.url}</Anchor>
           </li>
         ))}
       </ul>

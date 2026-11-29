@@ -1,5 +1,4 @@
 {
-  "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
   "skills": [
     "HTML",
     "CSS",
@@ -11,6 +10,5 @@
     "React-Query",
     "MSW",
     "Jest"
-  ],
-  "strengths": ["strength1", "strength2", "strength3"]
+  ]
 }

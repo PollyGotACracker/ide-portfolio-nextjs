@@ -1,5 +1,5 @@
 import styles from "./Projects.module.css";
-import { readJson } from "@/utils/readFile";
+import { readLinked } from "@/utils/readFile";
 import type { ProjectType } from "@/types/Data";
 import { HOME_HEADINGS } from "@/constants/label";
 import { FILES } from "@/constants/dir";
@@ -9,7 +9,7 @@ import Project from "./Project";
 const { id, label } = HOME_HEADINGS.PROJECTS;
 
 export default async function Projects() {
-  const data: ProjectType[] = await readJson(FILES.PROJECTS);
+  const data = await readLinked<ProjectType>(FILES.PROJECTS);
   return <ProjectsUI data={data} />;
 }
 

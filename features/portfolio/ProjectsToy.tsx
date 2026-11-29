@@ -1,7 +1,7 @@
 import styles from "./ProjectsToy.module.css";
 import { HOME_HEADINGS } from "@/constants/label";
 import { FILES } from "@/constants/dir";
-import { readJson } from "@/utils/readFile";
+import { readLinked } from "@/utils/readFile";
 import type { ProjectType } from "@/types/Data";
 import Heading from "@/components/Heading";
 import ProjectThumb from "./ProjectThumb";
@@ -9,7 +9,7 @@ import ProjectThumb from "./ProjectThumb";
 const { id, label } = HOME_HEADINGS.PROJECTS_TOY;
 
 export default async function ProjectsToy() {
-  const data: ProjectType[] = await readJson(FILES.PROJECTS_TOY);
+  const data = await readLinked<ProjectType>(FILES.PROJECTS_TOY);
   return <ProjectsToyUI data={data} />;
 }
 

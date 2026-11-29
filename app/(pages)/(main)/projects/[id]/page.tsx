@@ -1,6 +1,6 @@
-import { readJson } from "@/utils/readFile";
+import { readLinked } from "@/utils/readFile";
+import type { ProjectType } from "@/types/Data";
 import { FILES } from "@/constants/dir";
-import { ProjectType } from "@/types/Data";
 import Project from "@/features/portfolio/Project";
 
 export default async function Page({
@@ -13,6 +13,6 @@ export default async function Page({
   const { id } = await params;
   const { type } = await searchParams;
   const fileName = type === "toy" ? FILES.PROJECTS_TOY : FILES.PROJECTS;
-  const data: ProjectType[] = await readJson(fileName);
+  const data = await readLinked<ProjectType>(fileName);
   return <Project data={data[Number(id)]} />;
 }
