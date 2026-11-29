@@ -2,43 +2,43 @@
   {
     "title": "Mastering Lorem Ipsum",
     "instructor": "Dr. Lorem",
-    "url": "/",
+    "url": "/a",
     "is_completed": true
   },
   {
     "title": "Ipsum Advanced Patterns",
     "instructor": "Prof. Ipsum",
-    "url": "/",
+    "url": "/b",
     "is_completed": false
   },
   {
     "title": "Introduction to Dolor Sit",
     "instructor": "Dr. Amet",
-    "url": "/",
+    "url": "/c",
     "is_completed": true
   },
   {
     "title": "Consectetur Architecture",
     "instructor": "Eng. Adipiscing",
-    "url": "/",
+    "url": "/d",
     "is_completed": false
   },
   {
     "title": "Deep Dive into Elit Se",
     "instructor": "Prof. Eiusmod",
-    "url": "/",
+    "url": "/e",
     "is_completed": false
   },
   {
     "title": "Tempor Incididunt Basics",
     "instructor": "Dr. Ut Labore",
-    "url": "/",
+    "url": "/f",
     "is_completed": true
   },
   {
     "title": "Magna Aliqua Principles",
     "instructor": "Prof. Enim",
-    "url": "/",
+    "url": "/g",
     "is_completed": false
   }
 ]
