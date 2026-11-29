@@ -4,6 +4,7 @@ import styles from "./Extension.module.css";
 import { useTheme } from "@/providers/ThemeProvider";
 import { useFontSize } from "@/providers/FontSizeProvider";
 import Details from "@/components/Details";
+import Button from "@/components/Button";
 import { IoInvertMode } from "react-icons/io5";
 import { RiFontSize2 } from "react-icons/ri";
 import { cn } from "@/utils/cn";
@@ -59,15 +60,15 @@ function Extension({
       <p
         className={styles.extDesc}
       >{`current: ${state ? onValue : offValue}`}</p>
-      <button
+      <Button
         onClick={onToggle}
         className={cn(
           styles.extButton,
-          state ? styles.active : styles.inactive,
+          !state && styles.inactive,
         )}
       >
         {state ? "Enabled" : "Disabled"}
-      </button>
+      </Button>
     </li>
   );
 }
