@@ -26,7 +26,7 @@ export default function ProjectDialog({ project }: { project: ProjectType }) {
             <DateRange startAt={project.start_at} endAt={project.end_at} />
           </div>
         </DialogStickyHeader>
-        <div className="scrollbar overflow-y-auto min-h-0 min-w-0 flex-1 p-3 sm:p-6">
+        <div className="scrollbar overflow-y-auto min-h-0 min-w-0 flex-1 px-3 pb-3 sm:px-6 sm:pb-6">
           <Project data={project} hasStyle={false} hasTitle={false} />
         </div>
       </DialogContent>
