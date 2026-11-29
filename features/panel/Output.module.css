@@ -1,7 +1,36 @@
 .output {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   width: 100%;
   height: 100%;
   overflow: auto;
   white-space: pre-wrap;
-  padding: 0 var(--bottom-padding-inner);
+  padding: 0 calc(var(--bottom-padding-inner) + 4px) 4px
+    var(--bottom-padding-inner);
+}
+
+.release {
+  border: 1px solid var(--border-color-secondary);
+  box-shadow: 4px 4px 0 rgba(var(--alpha-rgb), 0.06);
+}
+
+.version {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border-color-secondary);
+  background: rgba(var(--alpha-rgb), 0.035);
+  font-family: var(--font-vt323), monospace;
+  font-size: var(--font-size-lg);
+  letter-spacing: 0.06em;
+}
+
+.features {
+  padding: 8px 10px;
+}
+
+.features > li + li {
+  margin-top: 4px;
 }
