@@ -47,8 +47,8 @@
     grid-template-rows:
       var(--header-height, 40px) var(--header-height, 40px)
       1fr var(--bottom-height, 200px) var(--footer-height, 30px);
-    --side-toggle-color: var(--item-color-inactive);
-    --bottom-toggle-color: var(--item-color-inactive);
+    --side-toggle-color: var(--item-color);
+    --bottom-toggle-color: var(--item-color);
 
     --side-position: fixed;
     --side-zindex: 101;
@@ -109,8 +109,8 @@
     grid-template-rows:
       var(--header-height, 40px) var(--header-height, 40px)
       1fr var(--bottom-height, 0) var(--footer-height, 30px);
-    --side-toggle-color: var(--item-color-inactive);
-    --bottom-toggle-color: var(--item-color-inactive);
+    --side-toggle-color: var(--item-color);
+    --bottom-toggle-color: var(--item-color);
 
     --side-height: calc(100dvh - var(--header-size) - var(--footer-size));
     --side-width: 0px;
@@ -144,6 +144,7 @@
   --main-padding-top: 1rem;
   --main-padding-bottom: 1rem;
   --main-padding-side: 1rem;
+  --main-end-space: 100px;
   --full-height: calc(
     100dvh - var(--main-padding-top) - var(--main-padding-bottom) -
       var(--bottom-height) - (var(--header-size) * 2) - var(--footer-size)
@@ -152,7 +153,7 @@
   grid-area: main;
   height: 100%;
   padding: var(--main-padding-top) var(--main-padding-side)
-    var(--main-padding-bottom);
+    var(--main-end-space);
   overflow-y: auto;
   /* 페이지 고정 배경(z-index: -1)이 main 배경색 위, 콘텐츠 아래에 표시되도록 쌓임 맥락 생성 */
   isolation: isolate;
