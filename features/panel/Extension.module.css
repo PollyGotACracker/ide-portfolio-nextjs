@@ -29,17 +29,15 @@
 
 .extButton {
   grid-area: button;
-  border: none;
+  font-size: var(--font-size-sm);
+  padding: 0;
   border-radius: 2px;
   width: 80px;
   margin-left: auto;
 }
 
-.extButton.active {
-  background-color: var(--primary);
-  color: #fff;
-}
-
-.extButton.inactive {
-  background-color: var(--item-color-inactive);
+.extButton.inactive:enabled {
+  --button-shadow: var(--item-color-inactive);
+  background-color: color-mix(in srgb, var(--item-color-inactive) 80%, white);
+  color: inherit;
 }

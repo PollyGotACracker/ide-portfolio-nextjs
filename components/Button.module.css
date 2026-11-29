@@ -2,6 +2,11 @@
   padding: 5px 10px;
   border: none;
   border-radius: 5px;
+  box-shadow:
+    -2px 0 0 0 var(--button-shadow, var(--primary)),
+    2px 0 0 0 var(--button-shadow, var(--primary)),
+    0 -2px 0 0 var(--button-shadow, var(--primary)),
+    0 2px 0 0 var(--button-shadow, var(--primary));
   display: flex;
   flex-direction: row;
   gap: 5px;
@@ -11,5 +16,5 @@
 
 .button:enabled {
   color: #fff;
-  background-color: var(--primary);
+  background-color: var(--primary-light);
 }
