@@ -7,7 +7,7 @@ import List from "@/components/List";
 import Markdown from "@/components/Markdown";
 import { FILES } from "@/constants/dir";
 import { HOME_HEADINGS } from "@/constants/label";
-import { readJson } from "@/utils/readFile";
+import { readLinked } from "@/utils/readFile";
 import { TrainingType } from "@/types/Data";
 import { Notebook } from "pixelarticons/react";
 
@@ -15,7 +15,7 @@ const { id, label } = HOME_HEADINGS.TRAINING;
 
 const IconStyles = { width: 16 };
 export default async function Trainings() {
-  const data: TrainingType[] = await readJson(FILES.TRAININGS);
+  const data = await readLinked<TrainingType>(FILES.TRAININGS);
   return <TrainingsUI data={data} />;
 }
 
@@ -24,9 +24,9 @@ function Links({ links }: Pick<TrainingType, "links">) {
   return (
     <ul className={styles.linkList}>
       {links.map((i) => (
-        <li className={styles.textWrapper} key={i.label}>
+        <li className={styles.textWrapper} key={i.url}>
           <Notebook {...IconStyles} />
-          <Anchor href={i.url}>{i.label}</Anchor>
+          <Anchor href={i.url}>{i.title ?? i.url}</Anchor>
         </li>
       ))}
     </ul>

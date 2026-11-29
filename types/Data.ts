@@ -30,10 +30,10 @@ export interface ProfileType {
 //   backend: string[];
 // }
 
-export type LinkType = { label: string; url?: string };
-/* 프로젝트 */
+// label: 지정하면 url 페이지를 읽지 않고 title로 사용
 // title: 데이터 로드 시 url 문서의 <title>로 기본 지정
-export type ProjectLinkType = { url: string; title?: string };
+export type TitledLinkType = { url: string; label?: string; title?: string };
+/* 프로젝트 */
 export type ProjectTypeValue =
   | "team"
   | "personal"
@@ -51,7 +51,7 @@ export interface ProjectType {
   images?: string[];
   stacks: string[];
   features: { title: string; details?: string[] }[]; // markdown
-  links?: ProjectLinkType[];
+  links?: TitledLinkType[];
 }
 
 /* 경력 */
@@ -64,7 +64,7 @@ export interface ExperienceType {
   responsibilities: string[]; // markdown
   stacks: string[];
   description?: string[]; // markdown
-  links?: LinkType[];
+  links?: TitledLinkType[];
 }
 
 /* 교육(훈련) */
@@ -74,7 +74,7 @@ export interface TrainingType {
   end_at?: string;
   institution: string;
   description?: string[]; // markdown
-  links?: LinkType[];
+  links?: TitledLinkType[];
 }
 
 /* 강의 */

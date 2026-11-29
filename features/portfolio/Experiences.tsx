@@ -7,14 +7,14 @@ import List from "@/components/List";
 import Markdown from "@/components/Markdown";
 import { FILES } from "@/constants/dir";
 import { HOME_HEADINGS } from "@/constants/label";
-import { readJson } from "@/utils/readFile";
+import { readLinked } from "@/utils/readFile";
 import { ExperienceType } from "@/types/Data";
 import { Notebook } from "pixelarticons/react";
 
 const { id, label } = HOME_HEADINGS.EXPERIENCE;
 
 export default async function Experiences() {
-  const data: ExperienceType[] = await readJson(FILES.EXPERIENCES);
+  const data = await readLinked<ExperienceType>(FILES.EXPERIENCES);
   return <ExperiencesUI data={data} />;
 }
 
@@ -51,9 +51,9 @@ function Links({ links }: Pick<ExperienceType, "links">) {
   return (
     <ul className={styles.linkList}>
       {links.map((i) => (
-        <li className={styles.textWrapper} key={i.label}>
+        <li className={styles.textWrapper} key={i.url}>
           <Notebook {...IconStyles} />
-          <Anchor href={i.url}>{i.label}</Anchor>
+          <Anchor href={i.url}>{i.title ?? i.url}</Anchor>
         </li>
       ))}
     </ul>

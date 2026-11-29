@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 import getDir from "./getDir";
-import type { ProjectLinkType } from "@/types/Data";
+import type { TitledLinkType } from "@/types/Data";
 
 export async function readJson<T>(...paths: string[]): Promise<T> {
   const jsonPath = getDir(...paths);
@@ -27,7 +27,7 @@ async function readTitle(url: string): Promise<string | undefined> {
 }
 
 /** links의 url 페이지 제목을 title로 채워 반환 */
-export async function readLinked<T extends { links?: ProjectLinkType[] }>(
+export async function readLinked<T extends { links?: TitledLinkType[] }>(
   ...paths: string[]
 ): Promise<T[]> {
   const data = await readJson<T[]>(...paths);
@@ -37,7 +37,7 @@ export async function readLinked<T extends { links?: ProjectLinkType[] }>(
       links: await Promise.all(
         (item.links ?? []).map(async (l) => ({
           ...l,
-          title: await readTitle(l.url),
+          title: l.label ?? (await readTitle(l.url)),
         })),
       ),
     })),

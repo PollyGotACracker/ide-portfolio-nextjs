@@ -21,8 +21,8 @@
       "Curabitur pretium tincidunt lacus, nec dignissim ligula."
     ],
     "links": [
-      { "label": "Lorem ipsum dolor sit amet" },
-      { "label": "Consectetur adipiscing elit sed do eiusmod" }
+      { "url": "/" },
+      { "url": "/portfolio" }
     ]
   }
 ]
