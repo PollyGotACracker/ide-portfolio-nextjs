@@ -4,8 +4,7 @@ import { FILES } from "@/constants/dir";
 import { INDEPENDENT_HEADINGS } from "@/constants/label";
 import { readJson } from "@/utils/readFile";
 import { CourseType } from "@/types/Data";
-import { IoMdSquareOutline } from "react-icons/io";
-import { IoMdCheckboxOutline } from "react-icons/io";
+import { Checkbox, CheckboxOn } from "pixelarticons/react";
 
 const { id, label } = INDEPENDENT_HEADINGS.COURSES;
 
@@ -21,7 +20,7 @@ export function CoursesUI({ data }: { data: CourseType[] }) {
       <ul className={styles.list}>
         {data.map((i) => (
           <li className={styles.item} key={i.title}>
-            {i.is_completed ? <IoMdCheckboxOutline /> : <IoMdSquareOutline />}
+            {i.is_completed ? <CheckboxOn /> : <Checkbox />}
             <span className={styles.instructor}>{i.instructor}</span>
             <span className={styles.title}>{i.title}</span>
           </li>
