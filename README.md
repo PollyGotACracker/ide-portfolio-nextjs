@@ -56,21 +56,6 @@ pnpm dev
 - `GITHUB_TOKEN`: GitHub의 Settings > Developer settings > Personal access tokens에서 발급한다.
 - `BUILD_BYPASS_TOKEN`: 예시로 `openssl rand -base64 32`를 실행한 결과를 지정할 수 있다.
 
-## 배포 데이터
-
-> 배포 데이터는 로컬이 아닌 별도의 저장 공간으로 이동 예정
-
-빌드 전에 `data/prod` 폴더를 다음 순서로 생성한다.
-
-1. 저장소 루트에서 `data/dev`를 복사한다.
-
-```bash
-# 배포 데이터 폴더 생성(macOS, Linux, Git Bash)
-cp -r data/dev data/prod
-```
-
-2. `data/prod`의 JSON과 Markdown 파일을 배포 콘텐츠로 수정한다.
-
 ## 개발
 
 ```bash
@@ -101,6 +86,26 @@ pnpm pdf
 ```
 
 3. `public/files/portfolio.pdf`가 생성되면 성공한 상태이다.
+
+## 배포 데이터
+
+운영 빌드는 `data/prod`를 사용하며, 비공개 데이터 저장소 `portfolio-content`를 복제해 관리한다.
+개발 서버는 저장소에 포함된 샘플 데이터 `data/dev`를 사용한다.
+
+| **커맨드**            | **동작**                                                           |
+| --------------------- | ------------------------------------------------------------------ |
+| `pnpm content:clone`  | 데이터 저장소를 복제한다.                                          |
+| `pnpm content:status` | 현재 브랜치와 변경 파일을 표시한다.                                |
+| `pnpm content:pull`   | 원격 변경 사항을 받는다. 브랜치가 갈라지면 병합하지 않고 중단한다. |
+| `pnpm content:commit` | 모든 변경을 `Update portfolio content` 메시지로 커밋한다.          |
+| `pnpm content:push`   | 커밋을 원격 저장소에 푸시한다.                                     |
+
+또는 샘플 데이터를 복사해 게시할 내용으로 수정할 수 있다.
+이 경우 `content:*` 명령은 사용하지 않는다.
+
+```bash
+cp -r data/dev data/prod
+```
 
 ## 배포
 
@@ -146,18 +151,4 @@ pnpm deploy
 ```bash
 # 미리보기 배포
 pnpm deploy:dev
-```
-
-## 구조
-
-```text
-.
-├── app/            # 라우트
-├── apis/           # GitHub API 호출
-├── components/     # 공용 UI와 레이아웃
-├── constants/      # 환경변수 참조, 경로, 라벨
-├── data/           # 콘텐츠 JSON과 Markdown(dev, prod)
-├── features/       # 화면별 컴포넌트
-├── scripts/        # 생성 스크립트
-└── public/         # 정적 파일, 폰트, 생성된 PDF
 ```

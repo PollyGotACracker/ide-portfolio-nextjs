@@ -7,6 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "content:clone": "git clone https://github.com/PollyGotACracker/portfolio-content.git data/prod",
+    "content:status": "git -C data/prod --git-dir=.git status --short --branch",
+    "content:pull": "git -C data/prod --git-dir=.git pull --ff-only",
+    "content:commit": "git -C data/prod --git-dir=.git add -A && git -C data/prod --git-dir=.git commit -m \"Update portfolio content\"",
+    "content:push": "git -C data/prod --git-dir=.git push",
     "pdf": "node scripts/generatePdf.mjs",
     "deploy": "pnpm run build && pnpm run pdf && vercel --prod",
     "deploy:dev": "pnpm run build && pnpm run pdf && vercel"
