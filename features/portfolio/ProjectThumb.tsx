@@ -4,7 +4,7 @@ import { cn } from "@/utils/cn";
 import Link from "next/link";
 import ImageBox from "@/components/ImageBox";
 import ProjectTypeTag from "@/components/ProjectTypeTag";
-import { PATHS } from "@/constants/path";
+import { PATHS, TOY_QUERY } from "@/constants/path";
 import { ProjectTypeValue } from "@/types/Data";
 
 interface ProjectThumbProps {
@@ -22,7 +22,7 @@ export default function ProjectThumb({
 }: ProjectThumbProps) {
   return (
     <Link
-      href={`${PATHS.PROJECTS}/${id}?type=toy`}
+      href={`${PATHS.PROJECTS}/${id}${TOY_QUERY}`}
       prefetch={false}
       scroll={false}
       className={cn(cardStyles.card, styles.thumb)}

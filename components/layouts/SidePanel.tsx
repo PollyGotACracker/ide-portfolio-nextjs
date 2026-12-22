@@ -64,7 +64,8 @@ export default function SidePanel({
           MENU_CONFIG[activeMenu].scrollbar ? "scrollbar" : "scrollbarHidden",
         )}
       >
-        {MENU_CONFIG[activeMenu].comp}
+        {activeMenu !== "search" && MENU_CONFIG[activeMenu].comp}
+        <div hidden={activeMenu !== "search"}>{search}</div>
       </div>
     </aside>
   );

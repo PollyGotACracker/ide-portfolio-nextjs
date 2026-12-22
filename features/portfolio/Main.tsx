@@ -24,12 +24,14 @@ export default async function Main({
   return (
     <section
       data-id="main"
+      id="main"
       className={cn(styles.section, document && styles.document)}
     >
       {!document && <PixelScene className={styles.backdrop} />}
       <div className={styles.profileWindow}>
         <div className={styles.windowTitle} aria-hidden="true">
-          <span>PROFILE</span><span>▪ ▪ ▪</span>
+          <span>PROFILE</span>
+          <span>▪ ▪ ▪</span>
         </div>
         <MainContent data={profile} />
         <MainAside data={{ ...user, ...profile }} />

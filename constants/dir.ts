@@ -1,5 +1,6 @@
 export const DATA_DIR_DEV = ["data", "dev"];
 export const DATA_DIR_PROD = ["data", "prod"];
+export const SUBJECTS_DIR = "subjects";
 
 export const FILES = {
   PROFILE: "profile.json",

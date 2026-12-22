@@ -16,6 +16,7 @@ export default function ProjectDialog({ project }: { project: ProjectType }) {
   return (
     <Dialog open={true} onOpenChange={() => router.back()}>
       <DialogContent
+        data-search-project=""
         className="sm:max-w-4xl max-h-[90dvh] flex flex-col rounded-none border-2 p-0 gap-0"
         showCloseButton={false}
       >

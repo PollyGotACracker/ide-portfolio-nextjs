@@ -15,6 +15,7 @@ export default async function Problems() {
           <span>{i}</span>
         </li>
       ))}
+      {!!!data.length && "No problems have been detected in the workspace."}
     </ul>
   );
 }

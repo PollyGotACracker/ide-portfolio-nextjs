@@ -2,15 +2,101 @@
   padding: 5px 20px;
 }
 
+.field {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
 input.keyword {
   background-color: var(--background-input);
   border: 1px solid var(--border-color-input);
   border-radius: 2px;
   min-width: 0;
-  width: 100%;
+  flex: 1;
   padding: 5px;
 }
 
 input.keyword:focus {
   border-color: var(--primary-light);
+}
+
+.toggle {
+  flex: none;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  background: var(--background-input);
+}
+
+.toggle[aria-pressed="true"] {
+  border-color: var(--primary-light);
+  background: color-mix(in srgb, var(--primary-light) 30%, transparent);
+}
+
+.error {
+  color: var(--primary-light);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+button.group:not(:disabled) {
+  text-transform: none;
+  padding: 0 20px 0 10px;
+}
+
+.groupTitle {
+  flex: none;
+}
+
+.groupPath {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.badge {
+  flex: none;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--primary-light) 40%, transparent);
+  font-size: 0.75rem;
+  line-height: 18px;
+  text-align: center;
+}
+
+.match {
+  display: block;
+  padding: 2px 20px 2px 32px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: inherit;
+  font-size: 0.85rem;
+}
+
+.match:hover,
+.match:focus-visible {
+  background: var(--background-input);
+  outline: 1px solid var(--primary-light);
+  outline-offset: -1px;
+}
+
+.match mark {
+  background: color-mix(in srgb, var(--primary-light) 40%, transparent);
+  color: inherit;
 }

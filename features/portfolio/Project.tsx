@@ -31,6 +31,7 @@ export default function Project({
 }: ProjectProps) {
   return (
     <div
+      data-search-project={hasStyle ? "" : undefined}
       className={cn(
         styles.project,
         hasStyle && cardStyles.card,

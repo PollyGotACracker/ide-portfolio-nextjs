@@ -5,6 +5,7 @@ VS Code 화면 구성을 따른 개인 포트폴리오 사이트
 ## 주요 기능
 
 - **포트폴리오 화면**: 소개, 경력, 프로젝트, 교육 과정, 고정 GitHub 저장소 표시
+- **페이지 검색**: 검색어를 입력하면 모든 페이지에서 제목 또는 본문과 일치하는 문자열 검색
 - **GitHub 연동**: 사용자 정보, 저장소 정보, 커밋과 활동 내역 조회
 - **PDF 생성**: 포트폴리오 페이지(`/portfolio`)를 A4 PDF로 저장
 
@@ -12,7 +13,7 @@ VS Code 화면 구성을 따른 개인 포트폴리오 사이트
 
 - [Next.js](https://nextjs.org/) 16(App Router)와 [React](https://react.dev/) 19
 - [TypeScript](https://www.typescriptlang.org/)
-- [Puppeteer](https://pptr.dev/): PDF 생성
+- [Puppeteer](https://pptr.dev/): PDF 생성과 [Crawlee](https://crawlee.dev/)의 페이지 수집
 - [Vercel](https://vercel.com/): 배포
 - [Tailwind CSS](https://tailwindcss.com/) 4, CSS Modules
 - [Radix UI](https://www.radix-ui.com/)와 [Base UI](https://base-ui.com/)
@@ -20,7 +21,7 @@ VS Code 화면 구성을 따른 개인 포트폴리오 사이트
 
 ## 로컬 실행
 
-- Node.js 20.9 이상 ([Next.js 16 요구 버전](https://nextjs.org/docs/app/guides/upgrading/version-16))
+- Node.js 20.19 이상 ([Next.js 16 요구 버전](https://nextjs.org/docs/app/guides/upgrading/version-16))
 - pnpm 9 이상
 
 1. 저장소 루트에서 의존성을 설치한다.

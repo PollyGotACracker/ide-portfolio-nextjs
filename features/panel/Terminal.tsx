@@ -5,9 +5,11 @@ import { JetBrains_Mono } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
-import { Log, LogType } from "@/types/Terminal";
+import Link from "next/link";
+import { Log } from "@/types/Terminal";
 import { checkWindows } from "@/utils/checker";
 import terminal from "@/utils/terminal";
+import { selectSearchResult } from "@/utils/search";
 import { cn } from "@/utils/cn";
 
 const jetBrainsMono = JetBrains_Mono({
@@ -41,17 +43,15 @@ export default function Terminal() {
     }
   }, [logs]);
 
-  function handleEnter(e: React.KeyboardEvent<HTMLInputElement>) {
+  async function handleEnter(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Enter") {
       const req = e.currentTarget.value;
-      if (!req) return;
+      if (!req || e.nativeEvent.isComposing) return;
 
-      terminal.insertInput({ text: req, path: pathname });
-      const res = terminal.exec(req);
-      if (res) {
-        terminal.insertOutput({ text: res });
-      }
+      const input = terminal.insertInput({ text: req, path: pathname });
       e.currentTarget.value = "";
+      const res = await terminal.exec(req);
+      if (res) terminal.insertOutput(input, res);
     }
     if (e.key === "ArrowUp") {
       const value = terminal.prevCmd;
@@ -106,6 +106,8 @@ function Logs({
                 key={sublog.id + index}
                 type={sublog.type}
                 text={sublog.text}
+                url={sublog.url}
+                options={sublog.options}
               />
             ))}
           </li>
@@ -132,6 +134,25 @@ function PromptText({
   );
 }
 
-function LogText({ type, text }: { type: LogType; text: string }) {
-  return <p className={styles[type]}>{text}</p>;
+function LogText({
+  type,
+  text,
+  url,
+  options,
+}: Pick<Log, "type" | "text" | "url" | "options">) {
+  if (!url || !options) return <p className={styles[type]}>{text}</p>;
+  const split = text.indexOf(": ");
+  return (
+    <p className={styles[type]}>
+      <Link
+        href={url}
+        scroll={url.includes("#")}
+        prefetch={false}
+        onNavigate={() => selectSearchResult(options, url)}
+      >
+        {text.slice(0, split)}
+      </Link>
+      {text.slice(split)}
+    </p>
+  );
 }

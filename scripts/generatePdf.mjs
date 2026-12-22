@@ -11,9 +11,11 @@ import { spawn, execSync } from "child_process";
 import puppeteer from "puppeteer";
 import dotenv from "dotenv";
 
+const isDev = process.argv.includes("--dev");
 dotenv.config({
-  path: [".env.production", ".env"],
+  path: [isDev ? ".env.development" : ".env.production", ".env"],
 });
+
 const BASE_URL = "http://localhost";
 const PORT = "3333";
 
