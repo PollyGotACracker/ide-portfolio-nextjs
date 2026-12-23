@@ -5,6 +5,7 @@ import MainContent from "./MainContent";
 import MainAside from "./MainAside";
 import MainScroller from "./MainScroller";
 import PixelScene from "@/components/PixelScene";
+import Polly from "@/components/Polly";
 import { readJson } from "@/utils/readFile";
 import { FILES } from "@/constants/dir";
 import { cn } from "@/utils/cn";
@@ -35,6 +36,7 @@ export default async function Main({
         </div>
         <MainContent data={profile} />
         <MainAside data={{ ...user, ...profile }} />
+        {!document && <Polly />}
       </div>
       {scroller && <MainScroller />}
     </section>

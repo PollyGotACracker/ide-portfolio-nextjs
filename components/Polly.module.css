@@ -1,0 +1,43 @@
+.polly {
+  /* 스프라이트 한 칸 24px의 2배 */
+  --polly-size: 48px;
+  /* 스프라이트 14px의 2배 */
+  --cracker-size: 28px;
+  /* 정면 */
+  --direction: 2;
+
+  position: absolute;
+  /* 오른쪽에 크래커 자리(--cracker-size)를 남김 */
+  right: calc(8px + var(--cracker-size));
+  bottom: 2px;
+  width: var(--polly-size);
+  height: var(--polly-size);
+  /* 가로 4칸은 걷기 프레임, 세로 8칸은 방향 */
+  background: url("/images/polly/walk.svg") 0
+    calc(var(--direction) * var(--polly-size) * -1) / 400% 800% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.polly[data-eating] {
+  width: calc(var(--polly-size) + var(--cracker-size));
+  margin-right: calc(var(--cracker-size) * -1);
+  background: url("/images/polly/eat.svg") 0 0 / 100% 100% no-repeat;
+}
+
+.polly[data-running] {
+  animation: walk 0.32s steps(4) infinite;
+}
+
+@keyframes walk {
+  to {
+    background-position-x: calc(var(--polly-size) * -4);
+  }
+}
+
+@media print {
+  .polly {
+    display: none;
+  }
+}

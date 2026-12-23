@@ -23,6 +23,8 @@
   }
 }
 .profileWindow {
+  /* 앵무새가 처음 서 있는 위치의 기준 */
+  position: relative;
   width: 100%;
   max-width: 900px;
   min-width: 0;
