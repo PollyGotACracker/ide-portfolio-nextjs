@@ -3,6 +3,7 @@
 # production files
 /data/prod
 /public/files/*
+/public/search*.json
 
 # dependencies
 /node_modules
