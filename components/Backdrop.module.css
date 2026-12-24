@@ -1,0 +1,22 @@
+/* 본문 영역 전체를 덮는 고정 배경. 레이아웃 변수가 없는 화면(global-error)에서는 화면 전체를 덮음 */
+.backdrop {
+  --inset: calc(var(--panel-gap, 0px) + var(--panel-border, 0px));
+  --left: var(--inset);
+  position: fixed;
+  top: var(--top-size, 0px);
+  left: var(--left);
+  width: calc(100% - var(--left) - var(--inset));
+  height: calc(
+    100% - var(--top-size, 0px) - var(--footer-size, 0px) -
+      var(--bottom-height, 0px) - var(--panel-border, 0px)
+  );
+  z-index: -1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+@media (min-width: 769px) {
+  .backdrop {
+    --left: calc(var(--side-width, 0px) + var(--inset));
+  }
+}

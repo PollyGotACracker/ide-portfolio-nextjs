@@ -8,7 +8,7 @@ import styles from "./PixelScene.module.css";
 
 // canvas 크기만큼 별 효과를 가로세로로 이어 그리는 배경
 // 스크립트 실행 전에는 CSS 배경의 첫 프레임 이미지(starfield.png)를 표시
-export default function PixelScene({ className }: { className?: string }) {
+export default function PixelScene({ dim = false }: { dim?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -67,7 +67,7 @@ export default function PixelScene({ className }: { className?: string }) {
   return (
     <canvas
       ref={ref}
-      className={cn(styles.canvas, className)}
+      className={cn(styles.canvas, dim && styles.dim)}
       aria-hidden="true"
     />
   );

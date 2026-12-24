@@ -1,27 +1,91 @@
-.status {
-  font-family: var(--font-vt323);
+.section {
+  width: 100%;
+  /* main의 위쪽 여백과 같은 간격만 아래에 남기고 채워, 창을 가운데에 두면서 스크롤이 생기지 않게 함 */
+  min-height: calc(
+    var(--full-height, 100dvh) + var(--main-padding-bottom, 0px) -
+      var(--main-padding-top, 0px)
+  );
+  margin-bottom: calc(
+    var(--main-padding-top, 0px) - var(--main-end-space, 0px)
+  );
+  padding: 8px;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: 50px 0;
-  padding: 12px 24px;
-  box-shadow:
-    -5px 0 0 0 rgba(var(--alpha-rgb), 1),
-    5px 0 0 0 rgba(var(--alpha-rgb), 1),
-    0 -5px 0 0 rgba(var(--alpha-rgb), 1),
-    0 5px 0 0 rgba(var(--alpha-rgb), 1);
 }
 
-.status > * {
-  line-height: 1;
-  text-shadow: 5px 5px 0 var(--shadow-color);
+.window {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  color: var(--item-color-active);
+  /* 뒤의 배경 장면이 은은하게 비치는 창 */
+  background: color-mix(in srgb, var(--background-main) 55%, transparent);
+  border: 2px solid var(--border-color-secondary);
+}
+
+.windowTitle {
+  composes: windowTitle from "./WindowTitle.module.css";
+  color: color-mix(in srgb, var(--item-color-active) 60%, transparent);
+  background: color-mix(in srgb, var(--item-color-active) 8%, transparent);
+}
+
+.content {
+  padding: 24px 32px 28px;
+  text-align: center;
+}
+
+.statusCode,
+.statusDesc {
+  font-family: var(--font-vt323, monospace), monospace;
+  line-height: 1.15;
 }
 
 .statusCode {
-  font-size: var(--font-size-xxl);
+  font-size: var(--font-size-status);
+  font-weight: 700;
+  /* 글꼴의 위아래 빈 공간을 줄여 바로 아래 설명과 가깝게 배치 */
+  line-height: 0.8;
 }
 
 .statusDesc {
-  font-size: var(--font-size-xxl);
+  margin-bottom: 16px;
+  font-size: var(--font-size-xl);
+}
+
+.buttonBox {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.buttonBox button:enabled {
+  position: relative;
+  isolation: isolate;
+  background-color: color-mix(in srgb, var(--primary-light) 12%, transparent);
+  /* 네 변의 그림자로 모서리가 한 칸씩 빠진 픽셀 테두리를 표시 */
+  box-shadow:
+    -1px 0 0 0 var(--primary),
+    1px 0 0 0 var(--primary),
+    0 -1px 0 0 var(--primary),
+    0 1px 0 0 var(--primary);
+}
+
+/* 디더링 그라데이션: 글자를 덮지 않도록 아래 여백 10px에만 8x8 바이어 행렬로 아래로 갈수록 촘촘해지는 1px 점무늬를 표시 */
+.buttonBox button:enabled::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--primary-light) 40%, transparent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM4 0h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1z'/%3E%3C/svg%3E") 0 0 / 8px 10px;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 14px 12px 16px;
+  }
 }

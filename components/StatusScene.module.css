@@ -1,0 +1,21 @@
+.canvas {
+  composes: backdrop from "./Backdrop.module.css";
+  object-fit: cover;
+  /* 화면 비율에 따라 가장자리가 잘려도 오른쪽 위의 달이 보이도록 배치 */
+  object-position: 90% top;
+  background: 90% top / cover no-repeat;
+  /* 어두운 배경 기준으로 만든 효과를 라이트 모드에서는 명암 반전 */
+  filter: grayscale(1) invert(1);
+  opacity: 0.6;
+}
+
+:global(.dark) .canvas {
+  filter: grayscale(1);
+}
+
+.canvas.storm {
+  object-position: bottom;
+  background-position: bottom;
+  /* 번개가 칠 때 화면이 지나치게 밝아지는 것을 방지 */
+  opacity: 0.35;
+}

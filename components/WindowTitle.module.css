@@ -1,0 +1,17 @@
+/* 픽셀풍 창의 제목 줄. 색상은 사용하는 곳에서 지정 */
+.windowTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  /* 글꼴 변수가 없는 화면(global-error)에서는 monospace 사용 */
+  font-family: var(--font-vt323, monospace), monospace;
+  font-size: var(--font-size-lg);
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 768px) {
+  .windowTitle {
+    padding: 5px 12px;
+  }
+}

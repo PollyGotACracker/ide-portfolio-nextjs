@@ -1,17 +1,32 @@
 import styles from "./Status.module.css";
+import StatusScene from "./StatusScene";
 
+/** 배경 장면이 비치는 상태 안내 창. children은 버튼 */
 export default function Status({
   status,
+  message,
+  children,
 }: {
-  className?: string;
   status: number;
-  size?: string | number;
+  message: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div className={styles.status}>
-      <span className={styles.statusCode}>{status}</span>
-      <span className={styles.statusDesc}>{SUB_TEXTS[status] ?? "Error"}</span>
-    </div>
+    <section className={styles.section}>
+      <StatusScene status={status} />
+      <div className={styles.window}>
+        <div className={styles.windowTitle} aria-hidden="true">
+          <span>ERROR</span>
+          <span>▪ ▪ ▪</span>
+        </div>
+        <div className={styles.content}>
+          <h1 className={styles.statusCode}>{status}</h1>
+          <p className={styles.statusDesc}>{SUB_TEXTS[status] ?? "Error"}</p>
+          <p>{message}</p>
+          <div className={styles.buttonBox}>{children}</div>
+        </div>
+      </div>
+    </section>
   );
 }
 

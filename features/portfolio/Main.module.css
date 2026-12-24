@@ -6,22 +6,6 @@
   padding: 8px 5px 56px;
   margin-bottom: var(--main-padding-bottom);
 }
-/* 메인 페이지 고정 배경: MainLayoutInner의 레이아웃 변수로 main 영역에 맞춤 */
-.backdrop {
-  position: fixed;
-  top: calc(var(--header-size) * 2);
-  left: 0;
-  width: 100%;
-  height: calc(
-    100% - (var(--header-size) * 2) - var(--footer-size) - var(--bottom-height)
-  );
-  z-index: -1;
-}
-@media (min-width: 769px) {
-  .backdrop {
-    width: calc(100% - var(--side-width));
-  }
-}
 .profileWindow {
   /* 앵무새가 처음 서 있는 위치의 기준 */
   position: relative;
@@ -34,15 +18,9 @@
   box-shadow: 6px 6px 0 var(--border-color-secondary);
 }
 .windowTitle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 20px;
+  composes: windowTitle from "@/components/WindowTitle.module.css";
   color: var(--background-main);
   background: var(--item-color-active);
-  font-family: var(--font-vt323), monospace;
-  font-size: var(--font-size-lg);
-  letter-spacing: 0.12em;
 }
 .heroContent {
   padding: 28px 32px 20px;
@@ -60,13 +38,15 @@
 }
 .heroName {
   font-family: var(--font-vt323), var(--font-noto-sans), sans-serif;
-  font-size: var(--font-size-xxl);
-  font-weight: 500;
+  font-size: var(--font-size-hero);
+  font-weight: 700;
   line-height: 1.15;
   overflow-wrap: anywhere;
   margin: 0 0 24px;
 }
 .cursor {
+  margin-left: 0.125em;
+  font-weight: 400;
   animation: cursor 1s steps(2, jump-none) infinite;
 }
 .skillsTitle {
@@ -162,9 +142,6 @@
     border-width: 3px;
     box-shadow: 4px 4px 0 var(--border-color-secondary);
   }
-  .windowTitle {
-    padding: 5px 12px;
-  }
   .heroContent {
     padding: 14px 12px 12px;
   }
@@ -235,6 +212,8 @@
   letter-spacing: normal;
 }
 .document .heroName {
+  font-size: var(--font-size-xxl);
+  font-weight: 500;
   margin-bottom: 16px;
 }
 /* 픽셀 폰트용으로 키운 크기를 portfolio 문서에서는 본문 크기로 되돌림 */

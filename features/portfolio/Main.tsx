@@ -28,7 +28,7 @@ export default async function Main({
       id="main"
       className={cn(styles.section, document && styles.document)}
     >
-      {!document && <PixelScene className={styles.backdrop} />}
+      {!document && <PixelScene />}
       <div className={styles.profileWindow}>
         <div className={styles.windowTitle} aria-hidden="true">
           <span>PROFILE</span>

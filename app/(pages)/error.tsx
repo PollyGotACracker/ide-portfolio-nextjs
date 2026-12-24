@@ -1,10 +1,8 @@
 "use client";
 
-import styles from "@/styles/status.module.css";
-import Status from "@/components/Status";
-import ErrResetButton from "@/components/ErrResetButton";
-import GoHomeButton from "@/components/GoHomeButton";
-import { MESSAGES } from "@/constants/string";
+import { useLayoutEffect } from "react";
+import RootErrorPage from "../error";
+import { useActiveId } from "@/providers/ActiveIdProvider";
 
 export default function ErrorPage({
   reset,
@@ -12,14 +10,13 @@ export default function ErrorPage({
   error?: Error & { digest?: string };
   reset: () => void;
 }) {
-  return (
-    <section className={styles.section}>
-      <Status status={500} size="min(400px, 100%)" />
-      <p className={styles.desc}>{MESSAGES.PAGE_ERROR}</p>
-      <div className={styles.buttonBox}>
-        <ErrResetButton onClick={reset} />
-        <GoHomeButton />
-      </div>
-    </section>
-  );
+  const { setHasError } = useActiveId();
+
+  // 헤더 탭과 경로에 500을 표시하고, 화면을 벗어나면 해제
+  useLayoutEffect(() => {
+    setHasError(true);
+    return () => setHasError(false);
+  }, [setHasError]);
+
+  return <RootErrorPage reset={reset} />;
 }

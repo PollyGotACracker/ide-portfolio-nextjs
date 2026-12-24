@@ -1,5 +1,11 @@
+import PixelScene from "@/components/PixelScene";
 import Courses from "@/features/courses/Courses";
 
 export default function Page() {
-  return <Courses />;
+  return (
+    <>
+      <PixelScene dim />
+      <Courses />
+    </>
+  );
 }

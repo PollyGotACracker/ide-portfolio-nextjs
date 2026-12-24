@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import styles from "@/styles/status.module.css";
 import Status from "@/components/Status";
 import ErrResetButton from "@/components/ErrResetButton";
 import GoHomeButton from "@/components/GoHomeButton";
@@ -26,14 +25,10 @@ export default function GlobalErrorPage({
   return (
     <html>
       <body>
-        <section className={styles.section}>
-          <Status status={500} size="min(400px, 100%)" />
-          <p className={styles.desc}>치명적인 오류가 발생했습니다.</p>
-          <div className={styles.buttonBox}>
-            <ErrResetButton onClick={reset} />
-            <GoHomeButton />
-          </div>
-        </section>
+        <Status status={500} message="치명적인 오류가 발생했습니다.">
+          <ErrResetButton onClick={reset} />
+          <GoHomeButton />
+        </Status>
       </body>
     </html>
   );

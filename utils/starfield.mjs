@@ -11,14 +11,14 @@ const SEED_STRIDE = 64;
 
 // shooting-stars의 별 그리기만 사용하는 효과: 타일 경계에서 끊기는 은하수 띠와 유성은 제외
 // 타일 영역으로 자르지 않아 경계에 걸친 별의 반짝임과 빛 번짐이 이웃 타일까지 이어짐
-const starfield = {
+export const starfield = {
   meta: shootingStars.meta,
   draw(q, t, o) {
     const { duration } = shootingStars.meta;
     const K = fit(o.sky, 5);
     for (let i = 0; i < STAR_COUNT; i++) {
       const x = -160 + rand(o.seed, i, 1) * 320;
-      const y = -180 + rand(o.seed, i, 2) * 178;
+      const y = -180 + rand(o.seed, i, 2) * (o.skyHeight ?? 178);
       const kind = rand(o.seed, i, 3);
       const cycles = 1 + Math.floor(rand(o.seed, i, 4) * 4);
       const twinkle =

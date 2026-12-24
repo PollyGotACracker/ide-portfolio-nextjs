@@ -1,4 +1,5 @@
 import Markdown from "@/components/Markdown";
+import PixelScene from "@/components/PixelScene";
 import { readMd } from "@/utils/readFile";
 import { SUBJECTS_DIR } from "@/constants/dir";
 
@@ -9,5 +10,10 @@ export default async function Page({
 }) {
   const { name } = await params;
   const data = await readMd(SUBJECTS_DIR, `${name}.md`);
-  return <Markdown>{data}</Markdown>;
+  return (
+    <>
+      <PixelScene dim />
+      <Markdown>{data}</Markdown>
+    </>
+  );
 }
