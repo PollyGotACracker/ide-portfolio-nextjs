@@ -4,18 +4,22 @@
  * => 프로젝트 빌드 후 서버를 실행하고 pdf 파일 생성 후 배포
  */
 
-// 빌드 결과물을 기반으로 실행(next start)
+// 운영은 빌드 결과물(next start), --dev는 개발 서버(next dev)를 기반으로 실행
 import fs from "fs";
 import path from "path";
 import { spawn, execSync } from "child_process";
 import puppeteer from "puppeteer";
 import dotenv from "dotenv";
+import { createJiti } from "jiti";
 
 const isDev = process.argv.includes("--dev");
-if (isDev) process.env.DATA_ENV = "dev";
-// 앞의 파일에 없는 값은 다음 파일에서 사용
+// 앞의 파일에 없는 값은 다음 파일에서 사용. 아래에서 실행하는 서버에도 전달
 dotenv.config({
-  path: [".env.production", ...(isDev ? [".env.development"] : []), ".env"],
+  path: [
+    ".env.local",
+    isDev ? ".env.development" : ".env.production",
+    ".env",
+  ],
 });
 
 const BASE_URL = "http://localhost";
@@ -48,21 +52,25 @@ try {
 } catch {}
 
 const URL = `${BASE_URL}:${PORT}`;
-const STATIC_PATH_TARGET = "public/files";
+const STATIC_PATH_TARGET = "public";
 const STATIC_PATH_FONT = "public/fonts/NanumGothic-Regular.ttf";
 
-const pages = [{ pagePath: "/portfolio", filePath: "/portfolio.pdf" }];
+const jiti = createJiti(import.meta.url, { tsconfigPaths: true });
+/** @type {typeof import("@/constants/path")} */
+const { portfolioPdfPath } = await jiti.import("@/constants/path");
+const pages = [{ pagePath: "/portfolio", filePath: portfolioPdfPath(isDev) }];
 
 // 저장할 경로가 없으면 생성
-const dir = path.join(process.cwd(), STATIC_PATH_TARGET);
+const dir = path.join(process.cwd(), STATIC_PATH_TARGET, "files");
 if (!fs.existsSync(dir)) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
 // 서버 준비 및 대기(30초)
+const serverCommand = isDev ? ["dev", "--webpack"] : ["start"];
 const server = spawn(
   process.execPath,
-  ["node_modules/next/dist/bin/next", "start", "-p", PORT],
+  ["node_modules/next/dist/bin/next", ...serverCommand, "-p", PORT],
   { stdio: "inherit" },
 );
 // 오류로 중단되어도 서버 종료

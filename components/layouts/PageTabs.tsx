@@ -7,13 +7,8 @@ import { Download } from "pixelarticons/react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useActiveId } from "@/providers/ActiveIdProvider";
-import {
-  FILES,
-  HeadingItem,
-  PAGE_HEADINGS,
-  PAGE_MAP,
-  PAGES,
-} from "@/constants/label";
+import { HeadingItem, PAGE_HEADINGS, PAGE_MAP } from "@/constants/label";
+import { portfolioPdfPath } from "@/constants/path";
 import FileIcon from "@/components/FileIcon";
 import { cn } from "@/utils/cn";
 import { getDisplayPath } from "@/utils/getPath";
@@ -125,13 +120,11 @@ function DownloadLink() {
   return (
     <a
       className={cn(buttonChipStyles.button, styles.download)}
-      href={`${PAGES.FILES.param}${portfolio.separator}${portfolio.id}`}
+      href={portfolioPdfPath(process.env.NODE_ENV === "development")}
       title="포트폴리오 다운로드"
-      download
+      download="portfolio.pdf"
     >
       <Download width={20} />
     </a>
   );
 }
-
-const portfolio = FILES.PORTFOLIO;

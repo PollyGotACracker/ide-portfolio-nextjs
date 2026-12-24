@@ -19,3 +19,5 @@ export const TOY_TYPE = "toy";
 export const TOY_QUERY = `?type=${TOY_TYPE}`;
 export const searchPath = (dev: boolean) =>
   dev ? "/search.dev.json" : "/search.json";
+export const portfolioPdfPath = (dev: boolean) =>
+  dev ? "/files/portfolio.dev.pdf" : "/files/portfolio.pdf";

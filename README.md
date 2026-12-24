@@ -31,7 +31,7 @@ VS Code 화면 구성을 따른 개인 포트폴리오 사이트
 pnpm install
 ```
 
-2. 저장소 루트에 `.env` 파일을 생성하고 [환경변수](#환경변수)를 입력한다.
+2. 저장소 루트에 `.env.example`에 표시된 파일(`.env.local`, `.env.production`)을 생성하고 각 변수를 입력한다.
 3. 개발 서버를 실행한다.
 
 ```bash
@@ -40,22 +40,6 @@ pnpm dev
 ```
 
 4. 터미널에 표시된 주소로 접속한다.
-
-## 환경변수
-
-`.env.example`을 참고한다.
-
-| **변수**               | **용도**                                                   | **필수** |
-| ---------------------- | ---------------------------------------------------------- | :------: |
-| `NEXT_PUBLIC_NAME`     | 메인 영역에 표시하는 이름                                  |   필수   |
-| `NEXT_PUBLIC_EMAIL`    | 화면과 터미널 패널에 표시하는 연락처                       |   필수   |
-| `NEXT_PUBLIC_PROD_URL` | 배포 도메인 URL                                            |   필수   |
-| `NEXT_PUBLIC_BLOG_URL` | 외부 링크의 블로그 주소                                    |   필수   |
-| `GITHUB_TOKEN`         | GitHub API 인증 토큰                                       |   필수   |
-| `BUILD_BYPASS_TOKEN`   | PDF 생성용 임의의 문자열(파일 생성용 페이지 header에 포함) |   필수   |
-
-- `GITHUB_TOKEN`: GitHub의 Settings > Developer settings > Personal access tokens에서 발급한다.
-- `BUILD_BYPASS_TOKEN`: 예시로 `openssl rand -base64 32`를 실행한 결과를 지정할 수 있다.
 
 ## 개발
 
@@ -136,7 +120,7 @@ vercel login
 vercel link
 ```
 
-4. Vercel 대시보드의 프로젝트 Settings > Environment Variables에 [환경변수](#환경변수)의 변수를 등록한다.
+4. Vercel 대시보드의 프로젝트 Settings > Environment Variables에 `.env.example`의 변수를 등록한다.
 
 ### 배포 실행
 

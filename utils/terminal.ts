@@ -2,7 +2,7 @@ import { parseGrepArgs, search, setSearchOptions } from "./search";
 import { Dispatch, SetStateAction } from "react";
 import { Log } from "../types/Terminal";
 import { useRouter } from "next/navigation";
-import { PATHS } from "@/constants/path";
+import { PATHS, portfolioPdfPath } from "@/constants/path";
 import CONFIG from "@/constants/config";
 import { TERMINAL_CD_MAP } from "@/constants/label";
 
@@ -103,7 +103,10 @@ export class CreateTerminal {
       wget(filename: string) {
         switch (filename) {
           case "portfolio":
-            return downloadFile(filename, "pdf");
+            return downloadFile(
+              portfolioPdfPath(process.env.NODE_ENV === "development"),
+              `${filename}.pdf`,
+            );
           default:
             return `bash: wget: ${filename}: No such file`;
         }
@@ -129,10 +132,10 @@ export class CreateTerminal {
     return log;
   }
 
-  private downloadFile(filename: string, ext: string) {
+  private downloadFile(path: string, filename: string) {
     const link = document.createElement("a");
-    link.href = `${PATHS.FILES}/${filename}.${ext}`;
-    link.download = `${filename}.pdf`;
+    link.href = path;
+    link.download = filename;
     link.click();
   }
 
