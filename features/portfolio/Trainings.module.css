@@ -10,7 +10,7 @@
 .range {
   margin-left: auto;
   white-space: nowrap;
-  font-size: 0.9rem;
+  font-size: var(--font-size-rem-90);
   opacity: 0.8;
 }
 
@@ -19,7 +19,7 @@
 }
 
 .institution {
-  font-size: 0.8rem;
+  font-size: var(--font-size-rem-80);
   opacity: 0.8;
 }
 

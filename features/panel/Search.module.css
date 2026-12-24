@@ -30,7 +30,7 @@ input.keyword:focus {
   border-radius: 3px;
   background: transparent;
   color: inherit;
-  font-size: 0.8rem;
+  font-size: var(--font-size-rem-80);
 }
 
 .toggle:hover,
@@ -74,7 +74,7 @@ button.group:not(:disabled) {
   padding: 0 5px;
   border-radius: 9px;
   background: color-mix(in srgb, var(--primary-light) 40%, transparent);
-  font-size: 0.75rem;
+  font-size: var(--font-size-rem-75);
   line-height: 18px;
   text-align: center;
 }
@@ -86,7 +86,7 @@ button.group:not(:disabled) {
   white-space: nowrap;
   text-overflow: ellipsis;
   color: inherit;
-  font-size: 0.85rem;
+  font-size: var(--font-size-rem-85);
 }
 
 .match:hover,

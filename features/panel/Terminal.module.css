@@ -34,7 +34,7 @@ label.input {
 
 .terminal input.command {
   font-family: var(--font-jetbrains-mono);
-  font-size: 0.9rem;
+  font-size: var(--font-size-rem-90);
   flex: 1;
   background: transparent;
   border: none;

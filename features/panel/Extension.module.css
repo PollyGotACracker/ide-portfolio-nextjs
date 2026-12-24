@@ -24,7 +24,7 @@
 .extDesc {
   grid-area: desc;
   color: var(--item-color-active);
-  font-size: 0.9rem;
+  font-size: var(--font-size-rem-90);
 }
 
 .extButton {

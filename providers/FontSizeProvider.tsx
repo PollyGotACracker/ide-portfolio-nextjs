@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState } from 'react';
+import { COOKIE_FONT_SIZE, FONT_SIZE_SCALE_LARGE } from '@/utils/theme';
 
 export type FontSizeState = boolean;
 interface FontSizeContextType {
@@ -41,8 +42,8 @@ export default function FontSizeProvider({
 const FontSize = {
   toggle(prev: boolean) {
     const result = !prev;
-    const value = result ? '20px' : '16px';
-    document.documentElement.style.setProperty('--font-size', value);
+    const value = result ? COOKIE_FONT_SIZE.INIT : '16px';
+    document.documentElement.style.setProperty('--font-size-scale', result ? FONT_SIZE_SCALE_LARGE : '1');
     document.cookie = `font_size=${value};path=/;max-age=31536000`;
     return result;
   }

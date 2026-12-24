@@ -35,7 +35,7 @@
 }
 
 .title {
-  font-size: 0.95rem;
+  font-size: var(--font-size-rem-95);
   font-weight: 600;
   overflow-wrap: anywhere;
 }

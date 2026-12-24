@@ -7,6 +7,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --text-sm: calc(0.875rem * var(--font-size-scale));
+  --text-lg: calc(1.125rem * var(--font-size-scale));
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --color-background: var(--background);

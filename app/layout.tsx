@@ -13,6 +13,7 @@ import {
   codeToRunOnClient,
   COOKIE_FONT_SIZE,
   COOKIE_THEME,
+  FONT_SIZE_SCALE_LARGE,
 } from "@/utils/theme";
 
 const notoSans = Noto_Sans({
@@ -61,6 +62,11 @@ export default async function RootLayout({
       lang="ko"
       suppressHydrationWarning
       className={cn(vt323.variable, initialDark && "dark")}
+      style={
+        initialLarge
+          ? ({ "--font-size-scale": FONT_SIZE_SCALE_LARGE } as React.CSSProperties)
+          : undefined
+      }
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: codeToRunOnClient }} />

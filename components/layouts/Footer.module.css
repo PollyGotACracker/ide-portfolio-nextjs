@@ -19,7 +19,7 @@
 }
 
 .wrapper > *:not(.repoLink) {
-  font-size: 0.8rem;
+  font-size: var(--font-size-rem-80);
   opacity: 0.6;
   height: 100%;
   cursor: default;
@@ -31,7 +31,7 @@
 }
 
 .wrapper .icon {
-  font-size: 1rem;
+  font-size: var(--font-size-rem-100);
 }
 
 .repoLink {
@@ -57,7 +57,7 @@
 }
 
 .item > .icon {
-  font-size: 1rem;
+  font-size: var(--font-size-rem-100);
 }
 
 .highlight:hover,

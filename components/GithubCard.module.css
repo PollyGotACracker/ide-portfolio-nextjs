@@ -30,7 +30,7 @@
 }
 
 .url {
-  font-size: 0.8rem;
+  font-size: var(--font-size-rem-80);
   border-bottom: 1px solid var(--foreground);
 }
 
@@ -39,7 +39,7 @@
 }
 
 .repoWrapper {
-  font-size: 0.8rem;
+  font-size: var(--font-size-rem-80);
   display: flex;
   column-gap: 6px;
 }

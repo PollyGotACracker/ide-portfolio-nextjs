@@ -12,7 +12,7 @@
 .range {
   margin-left: auto;
   white-space: nowrap;
-  font-size: 0.9rem;
+  font-size: var(--font-size-rem-90);
   opacity: 0.8;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .stack {
-  font-size: 0.9rem;
+  font-size: var(--font-size-rem-90);
   padding: 2px 8px;
   border: 1px solid var(--border-color-secondary);
   overflow-wrap: anywhere;

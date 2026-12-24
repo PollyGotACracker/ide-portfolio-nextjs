@@ -2,11 +2,21 @@
   /* common */
   --rgb-light: 255, 255, 255;
   --rgb-dark: 0, 0, 0;
-  --font-size: 16px;
-  --font-size-sm: 14px;
-  --font-size-lg: 20px;
-  --font-size-xl: 30px;
-  --font-size-xxl: 50px;
+  /* 글자 크기 기능이 변경하는 배율 */
+  --font-size-scale: 1;
+  --font-size: calc(16px * var(--font-size-scale));
+  --font-size-sm: calc(14px * var(--font-size-scale));
+  --font-size-lg: calc(20px * var(--font-size-scale));
+  --font-size-xl: calc(30px * var(--font-size-scale));
+  --font-size-xxl: calc(50px * var(--font-size-scale));
+  /* 화면 너비와 관계없이 같은 크기. 숫자는 1rem에 대한 백분율 */
+  --font-size-rem-75: calc(0.75rem * var(--font-size-scale));
+  --font-size-rem-80: calc(0.8rem * var(--font-size-scale));
+  --font-size-rem-85: calc(0.85rem * var(--font-size-scale));
+  --font-size-rem-90: calc(0.9rem * var(--font-size-scale));
+  --font-size-rem-95: calc(0.95rem * var(--font-size-scale));
+  --font-size-rem-100: calc(1rem * var(--font-size-scale));
+  --font-size-rem-120: calc(1.2rem * var(--font-size-scale));
   --card-shadow:
     -2px 0 0 0 rgba(var(--rgb-dark), 1), 2px 0 0 0 rgba(var(--rgb-dark), 1),
     0 -2px 0 0 rgba(var(--rgb-dark), 1), 0 2px 0 0 rgba(var(--rgb-dark), 1);
@@ -71,10 +81,10 @@
 
 @media (max-width: 768px) {
   :root {
-    --font-size: 14px;
-    --font-size-sm: 12px;
-    --font-size-lg: 18px;
-    --font-size-xl: 24px;
-    --font-size-xxl: 30px;
+    --font-size: calc(14px * var(--font-size-scale));
+    --font-size-sm: calc(12px * var(--font-size-scale));
+    --font-size-lg: calc(18px * var(--font-size-scale));
+    --font-size-xl: calc(24px * var(--font-size-scale));
+    --font-size-xxl: calc(30px * var(--font-size-scale));
   }
 }
