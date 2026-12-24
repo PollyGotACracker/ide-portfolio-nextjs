@@ -1,11 +1,7 @@
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import styles from "./page.module.css";
-import Main from "@/features/portfolio/Main";
-import Projects from "@/features/portfolio/Projects";
-import Experiences from "@/features/portfolio/Experiences";
-import Trainings from "@/features/portfolio/Trainings";
-import PinnedRepos from "@/features/portfolio/PinnedRepos";
+import PortfolioDocument from "@/features/portfolio/PortfolioDocument";
 
 export default async function Portfolio() {
   // pdf 생성용 페이지이므로 직접 접근 차단
@@ -18,11 +14,7 @@ export default async function Portfolio() {
 
   return (
     <main className={styles.printPage} data-portfolio-document>
-      <Main scroller={false} document />
-      <Experiences />
-      <Projects />
-      <Trainings />
-      <PinnedRepos />
+      <PortfolioDocument />
     </main>
   );
 }

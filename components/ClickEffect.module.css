@@ -6,7 +6,7 @@
   z-index: 2147483646;
 }
 
-:global(body:has([data-portfolio-document])) .layer {
+:global(body:has(main[data-portfolio-document])) .layer {
   display: none;
 }
 

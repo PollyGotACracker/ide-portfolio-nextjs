@@ -36,10 +36,6 @@
   border-color: var(--color-anchor);
 }
 
-.repoIcon {
-  color: var(--foreground);
-}
-
 .repoName {
   display: flex;
   align-items: center;
