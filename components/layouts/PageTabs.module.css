@@ -36,6 +36,15 @@
   background-color: transparent;
 }
 
+/* 비활성 탭 사이 구분선 */
+li:not(:has(> .active)) + li > .tab:not(.active)::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  height: 14px;
+  border-left: 1px solid var(--border-color-tab);
+}
+
 .tab:not(.active):not(.lost):hover {
   color: var(--item-color-active);
 }
