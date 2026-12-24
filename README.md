@@ -47,12 +47,12 @@ pnpm dev
 
 | **변수**               | **용도**                                                   | **필수** |
 | ---------------------- | ---------------------------------------------------------- | :------: |
-| `NEXT_PUBLIC_NAME`     | 화면에 표시하는 이름                                       |   필수   |
-| `NEXT_PUBLIC_NAME_ALT` | 메인 영역에 표시하는 보조 이름                             |   필수   |
+| `NEXT_PUBLIC_NAME`     | 메인 영역에 표시하는 이름                                  |   필수   |
 | `NEXT_PUBLIC_EMAIL`    | 화면과 터미널 패널에 표시하는 연락처                       |   필수   |
 | `NEXT_PUBLIC_PROD_URL` | 배포 도메인 URL                                            |   필수   |
+| `NEXT_PUBLIC_BLOG_URL` | 외부 링크의 블로그 주소                                    |   필수   |
 | `GITHUB_TOKEN`         | GitHub API 인증 토큰                                       |   필수   |
-| `BUILD_BYPASS_TOKEN`   | PDF 생성용 임의의 문자열(파일 생성용 페이지 header에 포함) | PDF 생성 |
+| `BUILD_BYPASS_TOKEN`   | PDF 생성용 임의의 문자열(파일 생성용 페이지 header에 포함) |   필수   |
 
 - `GITHUB_TOKEN`: GitHub의 Settings > Developer settings > Personal access tokens에서 발급한다.
 - `BUILD_BYPASS_TOKEN`: 예시로 `openssl rand -base64 32`를 실행한 결과를 지정할 수 있다.

@@ -12,14 +12,14 @@ import { SiMockserviceworker } from "react-icons/si";
 import { SiJest } from "react-icons/si";
 import { ProfileType } from "@/types/Data";
 
-const nameAlt = CONFIG.NEXT_PUBLIC_NAME_ALT;
+const name = CONFIG.NEXT_PUBLIC_NAME;
 
 export default function MainContent({ data }: { data: ProfileType }) {
   return (
     <div className={styles.heroContent}>
       <div className={styles.heroEyebrow}>Frontend Developer</div>
       <h1 className={styles.heroName}>
-        {nameAlt}
+        {name}
         <span className={styles.cursor} aria-hidden="true">
           _
         </span>
