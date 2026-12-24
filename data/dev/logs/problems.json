@@ -1,5 +1,5 @@
 [
-  { "type": "error", "message": "🔎 Lorem Ipsum" },
-  { "type": "warning", "message": "📑 Dolor sit Amet API" },
-  { "type": "warning", "message": "🗃️ Consectetur Adipis" }
+  { "type": "error", "message": "Lorem Ipsum" },
+  { "type": "warning", "message": "Dolor sit Amet API" },
+  { "type": "warning", "message": "Consectetur Adipis" }
 ]
