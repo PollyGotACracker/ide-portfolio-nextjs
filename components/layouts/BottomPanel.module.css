@@ -20,6 +20,7 @@
 .content {
   height: calc(100% - var(--bottom-tabs-size));
   background-color: var(--background-panel);
+  font-family: var(--font-nanum-gothic-coding), monospace;
   font-size: var(--font-size-rem-90);
   line-height: 1.2;
 }

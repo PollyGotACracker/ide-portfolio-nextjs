@@ -2,10 +2,17 @@
 
 import styles from "./BottomPanel.module.css";
 import activeTabStyles from "./ActiveTab.module.css";
+import { Nanum_Gothic_Coding } from "next/font/google";
 import { useState } from "react";
 import { usePanel } from "@/providers/PanelProvider";
 import Codicon from "@/components/Codicon";
 import { cn } from "@/utils/cn";
+
+const nanumGothicCoding = Nanum_Gothic_Coding({
+  weight: ["400", "700"],
+  variable: "--font-nanum-gothic-coding",
+  preload: false,
+});
 
 interface BottomPanelProps {
   problems: React.ReactNode;
@@ -56,7 +63,9 @@ export default function BottomPanel({
           <Codicon name="close" />
         </button>
       </div>
-      <div className={styles.content}>{MENU_CONFIG[activeMenu].comp}</div>
+      <div className={cn(styles.content, nanumGothicCoding.variable)}>
+        {MENU_CONFIG[activeMenu].comp}
+      </div>
     </div>
   );
 }

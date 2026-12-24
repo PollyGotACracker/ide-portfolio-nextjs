@@ -1,7 +1,6 @@
 "use client";
 
 import styles from "./Terminal.module.css";
-import { Nanum_Gothic_Coding } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -12,12 +11,6 @@ import terminal from "@/utils/terminal";
 import { getDisplayPath } from "@/utils/getPath";
 import { selectSearchResult } from "@/utils/search";
 import { cn } from "@/utils/cn";
-
-const nanumGothicCoding = Nanum_Gothic_Coding({
-  weight: ["400", "700"],
-  variable: "--font-nanum-gothic-coding",
-  preload: false,
-});
 
 const DynamicPromptText = dynamic(() => Promise.resolve(PromptText), {
   ssr: false,
@@ -70,7 +63,7 @@ export default function Terminal() {
   }
   return (
     <div
-      className={cn(styles.terminal, nanumGothicCoding.variable, "scrollbar")}
+      className={cn(styles.terminal, "scrollbar")}
       ref={terminalRef}
     >
       <Logs logs={logs} isWindows={isWindows} />
