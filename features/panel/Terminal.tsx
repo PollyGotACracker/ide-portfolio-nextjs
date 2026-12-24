@@ -41,8 +41,10 @@ export default function Terminal() {
   }, [logs]);
 
   // 하단 패널은 숨긴 상태로 유지되므로 표시될 때마다 입력창에 포커스
+  // 터치 기기는 가상 키보드가 패널을 가리므로 제외
   useEffect(() => {
     if (showBottom !== true) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     commandRef.current?.focus({ preventScroll: true });
   }, [showBottom]);
 
