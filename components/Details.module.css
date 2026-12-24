@@ -1,5 +1,5 @@
 .details {
-  --summary-size: 35px;
+  --summary-size: 28px;
   position: relative;
   overflow: hidden;
 }
@@ -13,9 +13,14 @@ button.summary {
   display: flex;
   column-gap: 6px;
   align-items: center;
-  text-transform: uppercase;
+  text-transform: capitalize;
   font-size: var(--font-size-rem-90);
+  font-weight: 600;
   padding: 0 10px;
+}
+
+.details .details button.summary {
+  font-weight: 400;
 }
 
 button.summary:disabled {

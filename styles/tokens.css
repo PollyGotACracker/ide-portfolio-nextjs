@@ -9,6 +9,8 @@
   --font-size-lg: calc(20px * var(--font-size-scale));
   --font-size-xl: calc(30px * var(--font-size-scale));
   --font-size-xxl: calc(50px * var(--font-size-scale));
+  --font-size-hero: calc(64px * var(--font-size-scale));
+  --font-size-status: calc(96px * var(--font-size-scale));
   /* 화면 너비와 관계없이 같은 크기. 숫자는 1rem에 대한 백분율 */
   --font-size-rem-75: calc(0.75rem * var(--font-size-scale));
   --font-size-rem-80: calc(0.8rem * var(--font-size-scale));
@@ -16,55 +18,71 @@
   --font-size-rem-90: calc(0.9rem * var(--font-size-scale));
   --font-size-rem-95: calc(0.95rem * var(--font-size-scale));
   --font-size-rem-100: calc(1rem * var(--font-size-scale));
-  --font-size-rem-120: calc(1.2rem * var(--font-size-scale));
-  --card-shadow:
-    -2px 0 0 0 rgba(var(--rgb-dark), 1), 2px 0 0 0 rgba(var(--rgb-dark), 1),
-    0 -2px 0 0 rgba(var(--rgb-dark), 1), 0 2px 0 0 rgba(var(--rgb-dark), 1);
+  --border-radius: 4px;
+  --border-radius-tab: 6px;
+  --border-radius-badge: 9px;
+  --color-on-primary: #ffffff;
+  /* 폴더와 파일 아이콘 */
+  --color-icon-blue: #42a5f5;
+  --color-icon-orange: #ff7043;
+  --color-icon-teal: #26a69a;
+  --color-icon-red: #ef5350;
 
   /* light theme */
   color-scheme: light;
   --alpha-rgb: var(--rgb-dark);
-  --alpha-rgb-reverse: var(--rgb-light);
-  --primary: #005fb8;
+  --primary: #0069cc;
   --primary-light: #89befc;
-  --primary-dark: #1a85ff;
-  --color-anchor: var(--primary-dark);
+  --primary-dark: #0063c1;
+  --color-anchor: var(--primary);
+  --background: #fafafd;
+  --foreground: #202020;
   --background-main: #ffffff;
+  /* 사이드바와 하단 패널, 탭 줄 */
+  --background-panel: var(--background);
+  --background-panel-tabs: #f0f0f3;
   --background-card: rgba(var(--rgb-dark), 0.01);
   --foreground-secondary: #dddddd;
-  --border-color: #e5e5e5;
+  --border-color: #e4e5e6;
+  --border-color-tab: #cecece;
   --border-color-secondary: #a9a9a9;
-  --item-color: #3b3b3b;
-  --item-background-active: #e2e4ee;
-  --item-background-hover: #f2f2f2;
-  --item-color-active: #3b3b3b;
-  --item-color-inactive: #cdd0d4;
-  --background-input: #ffffff;
-  --border-color-input: #cecece;
-  --shadow-color: rgba(var(--rgb-dark), 0.2);
+  --item-color: #606060;
+  --item-background-active: #d6d6d6;
+  --item-background-hover: #e8e8e8;
+  --item-color-active: #202020;
+  --item-color-inactive: #bbbbbb;
+  --border-color-input: #e3e3e4;
+  --color-error: #e51400;
+  --color-warning: #b58103;
+  --color-graph: #ad80d7;
+  --color-graph-line: #ad80d7;
 }
 
 .dark {
   color-scheme: dark;
   --alpha-rgb: var(--rgb-light);
-  --alpha-rgb-reverse: var(--rgb-dark);
-  --primary: #0078d4;
-  --primary-light: #3794ff;
-  --primary-dark: #27568c;
+  --primary: #307e9f;
+  --primary-light: #48a0c7;
+  --primary-dark: #275569;
   --color-anchor: var(--primary-light);
-  --background-main: #1f1f1f;
+  --background: #191a1b;
+  --foreground: #bfbfbf;
+  --background-main: #121314;
+  --background-panel-tabs: #202122;
   --background-card: rgba(var(--rgb-dark), 0.1);
   --foreground-secondary: #393939;
-  --border-color: #2b2b2b;
+  --border-color: #242526;
+  --border-color-tab: #2a2b2c;
   --border-color-secondary: #585858;
-  --item-color: #9d9d9d;
-  --item-background-active: #37373d;
-  --item-background-hover: #2a2d2e;
-  --item-color-active: #cccccc;
-  --item-color-inactive: #525252;
-  --background-input: #313131;
-  --border-color-input: #3c3c3c;
-  --shadow-color: rgba(var(--rgb-dark), 0.8);
+  --item-color: #8c8c8c;
+  --item-background-active: #313233;
+  --item-background-hover: #292a2b;
+  --item-color-active: #ededed;
+  --item-color-inactive: #555555;
+  --border-color-input: #2e3031;
+  --color-error: #f14c4c;
+  --color-warning: #cca700;
+  --color-graph-line: #624d78;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -86,5 +104,6 @@
     --font-size-lg: calc(18px * var(--font-size-scale));
     --font-size-xl: calc(24px * var(--font-size-scale));
     --font-size-xxl: calc(30px * var(--font-size-scale));
+    --font-size-hero: calc(40px * var(--font-size-scale));
   }
 }

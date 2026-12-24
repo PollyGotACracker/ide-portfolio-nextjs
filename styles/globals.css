@@ -98,18 +98,23 @@
 @layer components {
   .scrollbar::-webkit-scrollbar {
     /* 세로 */
-    width: 8px;
+    width: 12px;
     /* 가로 */
-    height: 8px;
+    height: 12px;
   }
   .scrollbar::-webkit-scrollbar-track {
+    /* 패널의 둥근 모서리에 스크롤바 양 끝이 잘리지 않도록 간격 지정 */
+    margin: 6px;
     background: transparent;
   }
   .scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(100, 100, 100, 0.5);
+    /* 투명 테두리로 패널 테두리와 2px 간격 지정 */
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: rgba(100, 100, 100, 0.5) padding-box;
   }
   .scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(100, 100, 100, 0.7);
+    background: rgba(100, 100, 100, 0.7) padding-box;
   }
   .scrollbar::-webkit-scrollbar-corner {
     background-color: transparent;
