@@ -264,6 +264,11 @@ export async function writeIndex(origin, routes, file) {
 async function generate(dev) {
   Object.assign(process.env, { NODE_ENV: dev ? "development" : "production" });
   const routes = await pageRoutes(dev);
+  const file = "public" + searchPath(dev);
+  // scripts/dev.mjs에서 실행하면 이미 실행 중인 개발 서버를 사용
+  const { DEV_SERVER_URL } = process.env;
+  if (DEV_SERVER_URL) return writeIndex(DEV_SERVER_URL, routes, file);
+
   const app = next({ dev, webpack: dev });
   const server = createServer(app.getRequestHandler());
 
@@ -278,7 +283,7 @@ async function generate(dev) {
     await writeIndex(
       "http://127.0.0.1:" + address.port,
       routes,
-      "public" + searchPath(dev),
+      file,
     );
   } finally {
     server.close();

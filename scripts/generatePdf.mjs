@@ -51,7 +51,9 @@ try {
   }
 } catch {}
 
-const URL = `${BASE_URL}:${PORT}`;
+// scripts/dev.mjs에서 실행하면 이미 실행 중인 개발 서버를 사용
+const { DEV_SERVER_URL } = process.env;
+const URL = DEV_SERVER_URL ?? `${BASE_URL}:${PORT}`;
 const STATIC_PATH_TARGET = "public";
 const STATIC_PATH_FONT = "public/fonts/NanumGothic-Regular.ttf";
 
@@ -68,13 +70,15 @@ if (!fs.existsSync(dir)) {
 
 // 서버 준비 및 대기(30초)
 const serverCommand = isDev ? ["dev", "--webpack"] : ["start"];
-const server = spawn(
-  process.execPath,
-  ["node_modules/next/dist/bin/next", ...serverCommand, "-p", PORT],
-  { stdio: "inherit" },
-);
+const server = DEV_SERVER_URL
+  ? null
+  : spawn(
+      process.execPath,
+      ["node_modules/next/dist/bin/next", ...serverCommand, "-p", PORT],
+      { stdio: "inherit" },
+    );
 // 오류로 중단되어도 서버 종료
-process.on("exit", () => server.kill());
+process.on("exit", () => server?.kill());
 for (let i = 0; i < 30; i++) {
   try {
     await fetch(URL);

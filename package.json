@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "pnpm run pdf:dev && pnpm run search:dev && next dev --webpack",
+    "dev": "node scripts/dev.mjs",
     "build": "next build",
     "build:dev": "next build && pnpm run pdf:dev && pnpm run search",
     "start": "pnpm run pdf && pnpm run search && next start",
