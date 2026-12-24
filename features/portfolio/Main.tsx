@@ -9,6 +9,12 @@ import Polly from "@/components/Polly";
 import { readJson } from "@/utils/readFile";
 import { FILES } from "@/constants/dir";
 import { cn } from "@/utils/cn";
+import CONFIG from "@/constants/config";
+
+const FALLBACK_USER = {
+  login: CONFIG.GITHUB_USERNAME,
+  html_url: `https://github.com/${CONFIG.GITHUB_USERNAME}`,
+};
 
 export default async function Main({
   scroller = true,
@@ -18,7 +24,11 @@ export default async function Main({
   document?: boolean;
 }) {
   const [user, profile] = await Promise.all([
-    getUser(),
+    getUser().catch((error) => {
+      // 일부 정보가 누락된 PDF가 생성되지 않도록 중단
+      if (document) throw error;
+      return FALLBACK_USER;
+    }),
     readJson<ProfileType>(FILES.PROFILE),
   ]);
 

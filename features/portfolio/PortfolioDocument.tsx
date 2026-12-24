@@ -11,7 +11,7 @@ export default function PortfolioDocument() {
       <Experiences />
       <Projects />
       <Trainings />
-      <PinnedRepos />
+      <PinnedRepos document />
     </>
   );
 }

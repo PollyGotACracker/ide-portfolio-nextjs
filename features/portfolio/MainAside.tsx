@@ -10,7 +10,14 @@ import { ExternalLink } from "pixelarticons/react";
 const email = CONFIG.NEXT_PUBLIC_EMAIL;
 
 const IconsStyles = { width: 20 };
-export default function MainAside({ data }: { data: User & ProfileType }) {
+type GithubUser = Pick<User, "login" | "html_url"> &
+  Partial<Pick<User, "avatar_url">>;
+
+export default function MainAside({
+  data,
+}: {
+  data: GithubUser & ProfileType;
+}) {
   return (
     <aside className={styles.heroSide}>
       <MetaList
@@ -37,12 +44,14 @@ export default function MainAside({ data }: { data: User & ProfileType }) {
             label: "Github",
             value: (
               <div className={styles.linkWrapper}>
-                <img
-                  src={data.avatar_url}
-                  alt={data.login}
-                  width={16}
-                  height={16}
-                />
+                {data.avatar_url && (
+                  <img
+                    src={data.avatar_url}
+                    alt={data.login}
+                    width={16}
+                    height={16}
+                  />
+                )}
                 <span>
                   <Link
                     className={styles.link}
