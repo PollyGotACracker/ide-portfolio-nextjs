@@ -10,9 +10,15 @@ import { once } from "node:events";
 import { readFile, readdir, rename, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { join, resolve } from "node:path";
+import dotenv from "dotenv";
 import { createJiti } from "jiti";
 import next from "next";
 import { Configuration, PuppeteerCrawler } from "@crawlee/puppeteer";
+
+// 앞의 파일에 없는 값은 다음 파일에서 사용. constants가 환경변수를 읽기 전에 실행
+if (process.argv.includes("--dev")) {
+  dotenv.config({ path: [".env.production", ".env.development", ".env"] });
+}
 
 // Node.js 20에서도 앱의 TypeScript 상수와 라우트별 검색 모듈을 그대로 불러오기 위해 jiti 사용
 // tsconfigPaths로 tsconfig.json의 @/ 경로 별칭을 적용한다.

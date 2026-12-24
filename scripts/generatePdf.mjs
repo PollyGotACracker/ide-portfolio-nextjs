@@ -12,8 +12,10 @@ import puppeteer from "puppeteer";
 import dotenv from "dotenv";
 
 const isDev = process.argv.includes("--dev");
+if (isDev) process.env.DATA_ENV = "dev";
+// 앞의 파일에 없는 값은 다음 파일에서 사용
 dotenv.config({
-  path: [isDev ? ".env.development" : ".env.production", ".env"],
+  path: [".env.production", ...(isDev ? [".env.development"] : []), ".env"],
 });
 
 const BASE_URL = "http://localhost";
@@ -58,10 +60,13 @@ if (!fs.existsSync(dir)) {
 }
 
 // 서버 준비 및 대기(30초)
-const server = spawn("pnpm", ["start", "-p", PORT], {
-  shell: true,
-  stdio: "pipe",
-});
+const server = spawn(
+  process.execPath,
+  ["node_modules/next/dist/bin/next", "start", "-p", PORT],
+  { stdio: "inherit" },
+);
+// 오류로 중단되어도 서버 종료
+process.on("exit", () => server.kill());
 for (let i = 0; i < 30; i++) {
   try {
     await fetch(URL);
@@ -91,6 +96,8 @@ for (const { pagePath, filePath } of pages) {
     timeout: 120_000,
   });
   console.log("PDF Status:", response.status());
+  // 오류 화면이 PDF로 저장되는 상황 방지
+  if (!response.ok()) throw new Error(`Invalid response: ${pagePath}`);
 
   // 인쇄 스타일(@media print) 적용
   await page.emulateMediaType("print");
@@ -146,6 +153,5 @@ for (const { pagePath, filePath } of pages) {
 }
 
 await browser.close();
-server.kill();
 console.log("PDF generated!");
 process.exit(0);
