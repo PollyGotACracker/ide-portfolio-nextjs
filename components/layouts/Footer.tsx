@@ -11,6 +11,7 @@ import FooterTooltip from "./FooterTooltip";
 import Notifications from "./Notifications";
 import { RepoInfo, Commit } from "@/types/Github";
 import { BlogPost } from "@/types/Blog";
+import { cn } from "@/utils/cn";
 
 interface FooterProps {
   data: RepoInfo | null;
@@ -24,16 +25,7 @@ export default function Footer({ data, commit, posts }: FooterProps) {
       <div className={styles.wrapper}>
         {data && (
           <>
-            <FooterTooltip info="Open a Repository">
-              <Link
-                href={data.html_url}
-                target="_blank"
-                className={styles.repoLink}
-                aria-label="Open a Repository"
-              >
-                <Codicon name="repo" className={styles.icon} />
-              </Link>
-            </FooterTooltip>
+            <RepoItem url={data.html_url} />
             <InfoItem info={`${data.name} (Git) - ${data.default_branch}`}>
               <LuGitBranch />
               <span>{data.default_branch}</span>
@@ -63,6 +55,32 @@ export default function Footer({ data, commit, posts }: FooterProps) {
         <Notifications posts={posts} />
       </div>
     </footer>
+  );
+}
+
+// 버튼을 누르면 툴팁을 표시하고, 툴팁을 누르면 저장소로 이동
+function RepoItem({ url }: { url: string }) {
+  const id = useId();
+  return (
+    <div className={styles.tooltip}>
+      <button
+        type="button"
+        className={styles.repoButton}
+        popoverTarget={id}
+        aria-label="Open a Repository"
+      >
+        <Codicon name="repo" className={styles.icon} />
+      </button>
+      <Link
+        id={id}
+        popover="auto"
+        href={url}
+        target="_blank"
+        className={cn(styles.info, styles.repoLink)}
+      >
+        Open a Repository
+      </Link>
+    </div>
   );
 }
 

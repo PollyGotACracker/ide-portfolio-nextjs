@@ -32,12 +32,13 @@
   font-size: var(--font-size-rem-100);
 }
 
-.repoLink {
+.repoButton {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 30px;
   height: 100%;
+  cursor: pointer;
 }
 
 .item {
@@ -78,6 +79,15 @@
   box-shadow: 0 4px 16px rgba(var(--rgb-dark), 0.2);
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+.repoLink {
+  color: var(--color-anchor);
+  cursor: pointer;
+}
+
+.repoLink:hover {
+  text-decoration: underline;
 }
 
 /* anchor positioning 미지원 브라우저에서는 오른쪽 항목의 설명을 오른쪽 끝에 표시 */
