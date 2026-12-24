@@ -56,14 +56,9 @@ export default function PanelProvider({
   }
   function toggleSide() {
     setShowSide((prev: PanelState) => {
-      // 데스크톱 기본값을 open으로 할 경우...
-      // if (typeof window === "undefined") return prev;
-      // if (prev === DEFAULT_VALUE) {
-      //   // 데스크톱: false(닫기), 모바일: true(열기)
-      //   return !(window.innerWidth > 768);
-      // }
       if (prev === DEFAULT_VALUE) {
-        return true;
+        // 기본 상태가 데스크톱은 열림, 모바일은 닫힘이므로 첫 토글은 그 반대로 전환
+        return !(window.innerWidth > 768);
       }
       return !prev;
     });

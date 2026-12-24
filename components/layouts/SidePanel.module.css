@@ -1,46 +1,48 @@
 .sidebar {
-  --side-button-size: 30px;
-  grid-area: right;
+  --side-button-size: 32px;
+  grid-area: side;
   overflow: hidden;
   white-space: nowrap;
   height: 100%;
-  background-color: var(--background);
+  background-color: var(--background-panel);
   width: var(--side-width);
   top: var(--side-top);
-  right: var(--side-right);
+  left: var(--side-left);
   position: var(--side-position);
   z-index: var(--side-zindex);
-  padding-top: var(--side-padding);
-  border-left: 1px solid transparent;
-  border-color: var(--side-border-color);
+  border-right: var(--panel-border) solid var(--panel-border-color);
+  visibility: var(--side-visibility, visible);
   transition: var(--side-transition);
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: auto 1fr;
 }
 
 /* 태블릿 (768px 이상) */
 @media (min-width: 769px) {
   .sidebar {
-    width: 100%;
+    width: auto;
+    margin-left: var(--panel-gap);
+    border: var(--panel-border) solid var(--panel-border-color);
+    border-radius: var(--panel-radius);
   }
 }
 
 .menuList {
-  width: var(--side-size);
   display: flex;
-  justify-content: center;
-  column-gap: 10px;
-  margin-bottom: var(--side-padding);
+  flex-direction: column;
+  row-gap: 14px;
+  padding: 5px;
+  border-right: 1px solid var(--border-color);
 }
 
 button.menuButton {
   width: var(--side-button-size);
   height: var(--side-button-size);
-  padding: 5px;
+  padding: 4px;
   background-color: transparent;
   color: var(--item-color);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--border-radius);
   transition: all 0.2s ease-in-out;
 }
 
@@ -59,13 +61,11 @@ button.menuButton {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
 }
 
 .contentWrapper {
-  --content-height: calc(
-    var(--side-height) - var(--side-button-size) - (var(--side-padding) * 2)
-  );
+  --content-height: calc(var(--side-height) - var(--panel-border) * 2);
   overflow-x: hidden;
   max-height: var(--content-height);
 }
@@ -74,6 +74,17 @@ button.menuButton {
   overflow-y: hidden;
 }
 
-.contentWrapper > *:not(:last-child) {
-  border-bottom: 1px solid var(--border-color);
+/* 최상위 제목 아래를 제외한 아코디언 구분선. 좌우 여백은 목록 항목과 동일 */
+.contentWrapper > * + * + *::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 0 6px;
+  background-color: var(--border-color);
+}
+
+/* 각 메뉴의 첫 번째 제목(Search는 div로 한 번 감쌈)을 헤더 탭과 같은 높이로 표시 */
+.contentWrapper > :first-child,
+.contentWrapper > :first-child > div:first-child {
+  --summary-size: var(--tabs-size);
 }

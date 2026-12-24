@@ -1,7 +1,6 @@
 .header {
   grid-area: header;
   background-color: var(--background);
-  border-bottom: 1px solid var(--border-color);
   z-index: var(--header-zindex);
   width: 100%;
   height: 100%;
@@ -13,8 +12,13 @@
   align-items: center;
 }
 
-.title {
+button.title {
   font-family: var(--font-vt323);
+  font-size: var(--font-size-lg);
+  /* hover 배경을 양옆 버튼과 같은 높이로 표시 */
+  height: 26px;
+  padding: 0 5px;
+  line-height: 26px;
   max-width: 100%;
   min-width: 0;
   text-align: center;
@@ -47,13 +51,15 @@ button.historyButton {
 }
 
 button.historyButton:hover {
-  color: var(--item-hover-color);
+  color: var(--item-color-active);
 }
 
 button.toggleButton.right {
   color: var(--side-toggle-color);
+  --toggle-fill: var(--side-toggle-fill);
 }
 
 button.toggleButton.bottom {
   color: var(--bottom-toggle-color);
+  --toggle-fill: var(--bottom-toggle-fill);
 }

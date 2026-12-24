@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "./BottomPanel.module.css";
+import activeTabStyles from "./ActiveTab.module.css";
 import { useState } from "react";
 import { usePanel } from "@/providers/PanelProvider";
 import Codicon from "@/components/Codicon";
@@ -30,7 +31,10 @@ export default function BottomPanel({
   function renderButton(id: Menu) {
     return (
       <button
-        className={cn(styles.menuButton, activeMenu === id && styles.active)}
+        className={cn(
+          styles.menuButton,
+          activeMenu === id && cn(styles.active, activeTabStyles.activeTab),
+        )}
         onClick={() => setActiveMenu(id)}
         name={MENU_CONFIG[id].name}
       >

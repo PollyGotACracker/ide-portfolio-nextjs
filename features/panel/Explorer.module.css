@@ -1,5 +1,8 @@
-.menu {
-  padding-left: 15px !important;
+.menuContainer button.menu {
+  width: calc(100% - 12px);
+  margin: 0 6px;
+  padding-left: 9px;
+  border-radius: var(--border-radius);
 }
 
 .menuLink {
@@ -8,15 +11,20 @@
 }
 
 .submenu {
-  height: 35px;
+  height: 28px;
   position: relative;
   display: flex;
   align-items: center;
-  padding-left: 35px;
+  margin: 0 6px;
+  padding-left: 29px;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-rem-90);
+  font-weight: 400;
 }
 
-.submenu.border {
-  padding-left: 42px;
+/* 하위 항목의 세로선을 상위 제목의 화살표 중앙에 맞춤 */
+.menuContainer .submenu {
+  padding-left: 36px;
 }
 
 .submenu:last-child {
@@ -34,27 +42,30 @@
   background-color: var(--item-background-active);
 }
 
-.submenu.border:before {
+.menuContainer .submenu:before {
   position: absolute;
   content: "";
   display: inline-block;
   width: 1px;
   height: 100%;
-  background-color: transparent;
+  background-color: var(--border-color-secondary);
   transform: translateX(-20px);
   transition: background-color 0.2s ease;
 }
 
-.menuContainer.containerActive .submenu.border:before,
-.submenuList .submenu.border:before {
-  background-color: var(--border-color-secondary);
+.menuContainer:not(.containerActive):hover .submenu:before,
+.submenuList:hover .submenu:before {
+  background-color: var(--item-background-active);
 }
 
-.menuContainer:not(.containerActive):hover .submenu.border:before,
-.menuContainer:not(.containerActive):focus .submenu.border:before,
-.submenuList:hover .submenu.border:before,
-.submenuList:focus .submenu.border:before {
-  background-color: var(--item-background-active);
+.icon {
+  flex: none;
+  font-size: 1rem;
+}
+
+.external {
+  flex: none;
+  color: var(--item-color);
 }
 
 .submenuLink {

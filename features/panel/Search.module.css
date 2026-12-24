@@ -1,30 +1,46 @@
 .inputWrapper {
-  padding: 5px 20px;
+  padding: 5px 10px;
+}
+
+.status {
+  /* 입력창 테두리(1px)와 안쪽 여백(8px)에 맞춰 글자 시작 위치를 정렬 */
+  padding: 0 9px;
+  color: var(--item-color);
+  font-size: var(--font-size-rem-85);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.status:not(:empty) {
+  margin-top: 8px;
 }
 
 .field {
   display: flex;
   align-items: center;
   gap: 2px;
+  padding-right: 4px;
+  border: 1px solid var(--border-color-input);
+  border-radius: var(--border-radius);
 }
 
 input.keyword {
-  background-color: var(--background-input);
-  border: 1px solid var(--border-color-input);
-  border-radius: 2px;
+  background-color: transparent;
+  border: none;
   min-width: 0;
   flex: 1;
-  padding: 5px;
+  padding: 4px 8px;
+  font-size: var(--font-size-rem-90);
 }
 
-input.keyword:focus {
+.field:focus-within {
   border-color: var(--primary-light);
 }
 
 .toggle {
   flex: none;
-  min-width: 24px;
-  height: 24px;
+  min-width: 22px;
+  height: 22px;
   padding: 0 3px;
   border: 1px solid transparent;
   border-radius: 3px;
@@ -35,7 +51,7 @@ input.keyword:focus {
 
 .toggle:hover,
 .toggle:focus-visible {
-  background: var(--background-input);
+  background: var(--item-background-hover);
 }
 
 .toggle[aria-pressed="true"] {
@@ -43,55 +59,47 @@ input.keyword:focus {
   background: color-mix(in srgb, var(--primary-light) 30%, transparent);
 }
 
-.error {
-  color: var(--primary-light);
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
-}
-
 button.group:not(:disabled) {
+  height: auto;
+  min-height: var(--summary-size);
+  white-space: normal;
+  text-align: left;
   text-transform: none;
   padding: 0 20px 0 10px;
 }
 
 .groupTitle {
-  flex: none;
+  overflow-wrap: anywhere;
 }
 
 .groupPath {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-align: left;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   opacity: 0.7;
 }
 
 .badge {
-  flex: none;
-  min-width: 18px;
-  padding: 0 5px;
-  border-radius: 9px;
+  composes: badge from "@/components/Badge.module.css";
   background: color-mix(in srgb, var(--primary-light) 40%, transparent);
-  font-size: var(--font-size-rem-75);
-  line-height: 18px;
-  text-align: center;
 }
 
 .match {
-  display: block;
-  padding: 2px 20px 2px 32px;
+  /* 긴 본문이 목록을 채우지 않도록 두 줄까지 표시 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 2px 20px 2px 32px;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
   color: inherit;
   font-size: var(--font-size-rem-85);
 }
 
 .match:hover,
 .match:focus-visible {
-  background: var(--background-input);
+  background: var(--item-background-hover);
   outline: 1px solid var(--primary-light);
   outline-offset: -1px;
 }

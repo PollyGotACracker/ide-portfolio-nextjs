@@ -1,5 +1,14 @@
 .event {
+  --graph-dot: var(--color-graph);
+  --graph-line: var(--color-graph-line);
   position: relative;
+  margin: 0 6px;
+  border-radius: var(--border-radius);
+}
+
+.event.today {
+  --graph-dot: var(--primary-light);
+  --graph-line: var(--primary-dark);
 }
 
 .event:before {
@@ -8,11 +17,11 @@
   height: 10px;
   position: absolute;
   top: calc(50% - 5px);
-  left: calc(20px - 5px);
+  left: calc(14px - 5px);
   content: "";
   border-radius: 50%;
-  border: 2px solid var(--primary-light);
-  background-color: var(--primary-light);
+  border: 2px solid var(--graph-dot);
+  background-color: var(--graph-dot);
 }
 
 .event:not(:last-child):after {
@@ -25,19 +34,22 @@
   display: block;
   position: absolute;
   top: calc(50% - 5px);
-  left: calc(20px - 1px);
+  left: calc(14px - 1px);
   transform: translateY(11px);
+  /* 다음 항목의 강조 배경에 연결선이 가려지지 않도록 위에 표시 */
+  z-index: 1;
+  pointer-events: none;
   content: "";
-  background-color: var(--primary-dark);
+  background-color: var(--graph-line);
 }
 
 .event:first-child:before {
   width: 14px;
   height: 14px;
   top: calc(50% - 7px);
-  left: calc(20px - 7px);
-  border-color: var(--primary-light);
-  background-color: var(--background);
+  left: calc(14px - 7px);
+  border-color: var(--graph-dot);
+  background-color: var(--background-panel);
 }
 
 .event:first-child:after {
@@ -47,7 +59,7 @@
 }
 
 .event:hover {
-  background-color: rgba(100, 100, 100, 0.2);
+  background-color: var(--item-background-hover);
 }
 
 .event:hover:before {
@@ -61,14 +73,9 @@
   column-gap: 4px;
   font-size: var(--font-size-rem-90);
   padding: 2px 0 2px 20px;
-  margin-left: 20px;
-  margin-right: 10px;
+  margin-left: 14px;
+  margin-right: 4px;
   overflow: hidden;
-}
-
-.eventLink.private {
-  pointer-events: none;
-  cursor: default;
 }
 
 .eventWrapper {
@@ -92,6 +99,11 @@
   display: flex;
   justify-content: space-between;
   color: var(--item-color);
+  font-size: var(--font-size-rem-80);
+}
+
+.event:hover .desc {
+  color: var(--foreground);
 }
 
 .desc .refText {

@@ -2,24 +2,33 @@
 1. CSS 변수 두 번째 인자는 fallback 값
 2. CSS 모듈에서 컴포넌트 간 스타일 값 공유는 부모->자식으로 CSS 변수 사용
 3. grid 를 사용한 레이아웃 구현 시 토글되는 영역의 padding 과 border 는 화면을 흔들리게 함
-    따라서 닫힐 때 padding, border 제거 필요
-    만약 transition 이 적용되어있는 경우 닫힐 때 padding, border 에 transition delay 필요
+    따라서 닫힌 영역은 visibility 로 숨김
+    만약 transition 이 적용되어있는 경우 닫힐 때 visibility 에 transition delay 필요
 */
 
 .container {
   /* panel css variables */
   --header-zindex: 102;
-  --side-zindex: inherit;
-  --side-position: static;
+  /* 본문의 고정 배경이 사이드 패널 위에 표시되지 않도록 쌓임 순서 지정 */
+  --side-zindex: 1;
+  --side-position: relative;
   --header-size: 40px;
+  --tabs-size: 32px;
+  --breadcrumb-size: 24px;
+  /* 패널 사이 여백과 테두리 */
+  --panel-gap: 4px;
+  --panel-border: 1px;
+  --panel-radius: 8px;
+  /* 본문 위에 있는 헤더, 본문 패널의 위쪽 테두리, 탭, 경로 표시줄의 높이 합 */
+  --top-size: calc(
+    var(--header-size) + var(--panel-border) + var(--tabs-size) +
+      var(--breadcrumb-size)
+  );
   --footer-size: 30px;
-  --side-size: 250px;
+  --side-size: 290px;
   --bottom-size: 200px;
-  --panel-padding: 10px;
-  --side-padding: var(--panel-padding);
-  --bottom-padding: var(--panel-padding);
   --panel-border-color: var(--border-color);
-  --hide-transition: border-color 0s 0.3s, padding 0s 0.3s;
+  --hide-transition: visibility 0s 0.3s;
   --side-transition: var(--hide-transition);
   --bottom-transition: var(--hide-transition);
 
@@ -31,9 +40,8 @@
   display: grid;
   grid-template-areas:
     "header header"
-    "tabs right"
-    "main right"
-    "bottom right"
+    "side editor"
+    "side bottom"
     "footer footer";
   transition:
     grid-template-columns 0.3s ease-in-out,
@@ -43,45 +51,45 @@
 /* 모바일 (768px 이하) */
 @media (max-width: 768px) {
   .container {
-    grid-template-columns: 1fr 0; /* sidepanel: fixed */
+    grid-template-columns: 0 1fr; /* sidepanel: fixed */
     grid-template-rows:
-      var(--header-height, 40px) var(--header-height, 40px)
-      1fr var(--bottom-height, 200px) var(--footer-height, 30px);
+      var(--header-size)
+      1fr var(--bottom-height, 200px) var(--footer-size);
     --side-toggle-color: var(--item-color);
+    --side-toggle-fill: 0;
     --bottom-toggle-color: var(--item-color);
+    --bottom-toggle-fill: 0;
 
     --side-position: fixed;
     --side-zindex: 101;
-    --side-right: calc(var(--side-size) * -1);
+    --side-left: calc(var(--side-size) * -1);
     --side-top: var(--header-size);
 
     --side-height: calc(100dvh - var(--header-size));
     --side-width: var(--side-size);
-    --side-border-color: transparent;
-    --side-transition: right 0.3s ease-in-out;
+    --side-transition: left 0.3s ease-in-out;
 
     --bottom-height: 0px;
-    --bottom-padding: 0;
-    --bottom-border-color: transparent;
+    --bottom-visibility: hidden;
     --bottom-transition: var(--hide-transition);
   }
 
-  .container[data-right="true"] {
+  .container[data-side="true"] {
     --side-toggle-color: var(--item-color-active);
-    --side-border-color: var(--panel-border-color);
-    --side-right: 0;
+    --side-toggle-fill: 1;
+    --side-left: 0;
   }
 
   .container[data-bottom="true"] {
     --bottom-toggle-color: var(--item-color-active);
-    --bottom-border-color: var(--panel-border-color);
+    --bottom-toggle-fill: 1;
+    --bottom-visibility: visible;
     --bottom-height: var(--bottom-size);
-    --bottom-padding: var(--panel-padding);
     --bottom-transition: none;
   }
 
   /* mobile Overlay */
-  .container[data-right="true"] > .overlay {
+  .container[data-side="true"] > .overlay {
     opacity: 1;
     visibility: visible;
   }
@@ -105,38 +113,56 @@
 /* 태블릿 ~ 데스크톱 (769px 이상) */
 @media (min-width: 769px) {
   .container {
-    grid-template-columns: 1fr var(--side-width, 200px);
+    grid-template-columns: var(--side-width, 200px) 1fr;
     grid-template-rows:
-      var(--header-height, 40px) var(--header-height, 40px)
-      1fr var(--bottom-height, 0) var(--footer-height, 30px);
+      var(--header-size)
+      1fr var(--bottom-height, 0) var(--footer-size);
     --side-toggle-color: var(--item-color);
+    --side-toggle-fill: 0;
     --bottom-toggle-color: var(--item-color);
+    --bottom-toggle-fill: 0;
 
     --side-height: calc(100dvh - var(--header-size) - var(--footer-size));
     --side-width: 0px;
-    --side-border-color: transparent;
+    --side-visibility: hidden;
     --side-transition: var(--hide-transition);
 
     --bottom-height: 0px;
-    --bottom-padding: 0;
-    --bottom-border-color: transparent;
+    --bottom-visibility: hidden;
     --bottom-transition: var(--hide-transition);
   }
 
-  .container[data-right="true"] {
+  /* 기본 상태(default)는 열림 */
+  .container:not([data-side="false"]) {
     --side-toggle-color: var(--item-color-active);
+    --side-toggle-fill: 1;
     --side-width: var(--side-size);
-    --side-border-color: var(--panel-border-color);
+    --side-visibility: visible;
     --side-transition: none;
   }
 
   .container[data-bottom="true"] {
     --bottom-toggle-color: var(--item-color-active);
-    --bottom-border-color: var(--panel-border-color);
+    --bottom-toggle-fill: 1;
+    --bottom-visibility: visible;
     --bottom-height: var(--bottom-size);
-    --bottom-padding: var(--panel-padding);
     --bottom-transition: none;
   }
+}
+
+/* 탭, 경로 표시줄, 본문을 묶은 패널 */
+.editor {
+  composes: panelBox from "./PanelBox.module.css";
+  grid-area: editor;
+  display: grid;
+  grid-template-areas: "tabs" "breadcrumb" "main";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows:
+    calc(var(--tabs-size) + var(--panel-border)) var(--breadcrumb-size)
+    minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  margin: 0 var(--panel-gap);
 }
 
 .main {
@@ -147,7 +173,8 @@
   --main-end-space: 100px;
   --full-height: calc(
     100dvh - var(--main-padding-top) - var(--main-padding-bottom) -
-      var(--bottom-height) - (var(--header-size) * 2) - var(--footer-size)
+      var(--bottom-height) - var(--top-size) - var(--panel-border) -
+      var(--footer-size)
   );
 
   grid-area: main;

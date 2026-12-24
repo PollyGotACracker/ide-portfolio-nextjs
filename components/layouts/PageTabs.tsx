@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "./PageTabs.module.css";
+import activeTabStyles from "./ActiveTab.module.css";
 import buttonChipStyles from "@/components/ButtonChip.module.css";
 import { Download } from "pixelarticons/react";
 import Link from "next/link";
@@ -10,20 +11,20 @@ import {
   FILES,
   HeadingItem,
   PAGE_HEADINGS,
+  PAGE_MAP,
   PAGES,
-  Separator,
 } from "@/constants/label";
-import { Hash as IconHash } from "pixelarticons/react";
-import { Link as IconLink } from "pixelarticons/react";
-import { FileText as IconFileText } from "pixelarticons/react";
-import { CircleQuestion as IconCircleQuestion } from "pixelarticons/react";
+import FileIcon from "@/components/FileIcon";
 import { cn } from "@/utils/cn";
+import { getDisplayPath } from "@/utils/getPath";
+import { navigateToSection } from "@/utils/navigateToSection";
 
-const IconStyles = { width: 16 };
 export default function PageTabs() {
-  const { activeId, parentPath, pathname } = useActiveId();
+  const { activeId, parentPath, lastPathId, pathname, status } =
+    useActiveId();
   const pageLabel = PAGE_MAP.get(parentPath);
-  const headings = pageLabel && PAGE_HEADINGS.get(parentPath);
+  const headings = !lastPathId && PAGE_HEADINGS.get(parentPath);
+  const pageName = getDisplayPath(lastPathId.split("/").at(-1) ?? "");
 
   const containerRef = useRef<HTMLUListElement>(null);
   const activeTabRef = useRef<HTMLLIElement>(null);
@@ -49,7 +50,8 @@ export default function PageTabs() {
   return (
     <div className={styles.pageTabs}>
       <ul className={cn(styles.tabList, "scrollbarHidden")} ref={containerRef}>
-        {headings &&
+        {!status &&
+          headings &&
           headings.map((e) => {
             const href = !!e.separator
               ? `${parentPath}${e.separator}${e.id}`
@@ -64,11 +66,20 @@ export default function PageTabs() {
                 href={href}
                 ref={isMatched ? activeTabRef : null}
                 isMatched={isMatched}
-                {...e}
+                id={e.id}
+                label={e.label}
               />
             );
           })}
-        {!pageLabel && <LostTab />}
+        {!status && !headings && (
+          <Tab
+            href={pathname}
+            isMatched
+            id={parentPath.slice(1)}
+            label={pageName || pageLabel || parentPath.slice(1)}
+          />
+        )}
+        {status && <StatusTab status={status} />}
       </ul>
       <div className={styles.rightWrapper}>
         <DownloadLink />
@@ -81,27 +92,31 @@ type TabProps = {
   href: string;
   isMatched: boolean;
   ref?: React.Ref<HTMLLIElement>;
-} & HeadingItem;
+} & Pick<HeadingItem, "id" | "label">;
 
-function Tab({ href, isMatched, label, separator, ref }: TabProps) {
+function Tab({ href, isMatched, id, label, ref }: TabProps) {
   return (
     <li ref={ref}>
-      <Link href={href} className={cn(styles.tab, isMatched && styles.active)}>
-        {IconMap[separator]}
+      <Link
+        href={href}
+        onNavigate={(e) => navigateToSection(e, href)}
+        className={cn(
+          styles.tab,
+          isMatched && cn(styles.active, activeTabStyles.activeTab),
+        )}
+      >
+        <FileIcon name={id} />
         <span className={styles.tabLabel}>{label}</span>
       </Link>
     </li>
   );
 }
 
-function LostTab() {
+function StatusTab({ status }: { status: string }) {
   return (
-    <li className={cn(styles.tab, styles.lost)}>
-      <IconCircleQuestion />
-      <span className={styles.tabLabel}>
-        {/* {decodeURIComponent(path).replace("/", "")} */}
-        404
-      </span>
+    <li className={cn(styles.tab, styles.lost, activeTabStyles.activeTab)}>
+      <FileIcon name={status} />
+      <span className={styles.tabLabel}>{status}</span>
     </li>
   );
 }
@@ -119,10 +134,4 @@ function DownloadLink() {
   );
 }
 
-const PAGE_MAP = new Map(Object.values(PAGES).map((i) => [i.param, i.label]));
 const portfolio = FILES.PORTFOLIO;
-const IconMap: Record<Separator, React.ReactNode> = {
-  "#": <IconHash {...IconStyles} />,
-  "/": <IconLink {...IconStyles} />,
-  "": <IconFileText {...IconStyles} />,
-};

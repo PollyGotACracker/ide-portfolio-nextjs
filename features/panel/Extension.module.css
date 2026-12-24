@@ -1,43 +1,75 @@
+.badge {
+  composes: badge from "@/components/Badge.module.css";
+  margin-left: auto;
+  padding: 0 6px;
+  background-color: var(--primary);
+  color: var(--color-on-primary);
+  font-weight: 400;
+}
+
 .ext {
   display: grid;
-  column-gap: 10px;
+  column-gap: 12px;
   grid-template-areas:
     "icon name"
     "icon desc"
     "icon button";
   grid-template-columns: auto 1fr;
-  grid-template-rows: repeat(3, 1fr);
-  padding: 5px 20px;
+  margin: 0 6px;
+  padding: 6px 4px 6px 10px;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-rem-85);
+  line-height: 1.5;
+}
+
+.ext:hover {
+  background-color: var(--item-background-hover);
 }
 
 .ext > svg {
   grid-area: icon;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   align-self: center;
 }
 
 .extName {
   grid-area: name;
+  font-weight: 600;
 }
 
 .extDesc {
   grid-area: desc;
-  color: var(--item-color-active);
-  font-size: var(--font-size-rem-90);
+  color: var(--item-color);
 }
 
-.extButton {
+.ext:hover .extDesc {
+  color: var(--foreground);
+}
+
+button.extButton:enabled {
+  --ext-color: var(--color-anchor);
   grid-area: button;
-  font-size: var(--font-size-sm);
-  padding: 0;
-  border-radius: 2px;
-  width: 80px;
-  margin-left: auto;
+  justify-self: end;
+  width: 5.5em;
+  padding: 0 6px;
+  border: 1px solid var(--ext-color);
+  border-radius: var(--border-radius);
+  background-color: transparent;
+  color: var(--ext-color);
+  font-size: var(--font-size-rem-75);
 }
 
-.extButton.inactive:enabled {
-  --button-shadow: var(--item-color-inactive);
-  background-color: color-mix(in srgb, var(--item-color-inactive) 80%, white);
-  color: inherit;
+button.extButton.inactive:enabled {
+  border-color: var(--border-color-secondary);
+  color: var(--item-color-active);
+}
+
+button.extButton:enabled:hover {
+  background-color: color-mix(in srgb, var(--ext-color) 25%, transparent);
+}
+
+button.extButton.inactive:enabled:hover {
+  border-color: var(--ext-color);
+  background-color: transparent;
 }

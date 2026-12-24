@@ -4,6 +4,7 @@ import styles from "./MainLayoutInner.module.css";
 import { usePanel } from "@/providers/PanelProvider";
 import Header from "./Header";
 import PageTabs from "./PageTabs";
+import Breadcrumb from "./Breadcrumb";
 import { cn } from "@/utils/cn";
 import SearchHighlight from "../SearchHighlight";
 
@@ -24,15 +25,18 @@ export default function MainLayoutInner({
   return (
     <div
       className={styles.container}
-      data-right={showSide}
+      data-side={showSide}
       data-bottom={showBottom}
     >
       <Header />
-      <PageTabs />
-      <main className={cn(styles.main, "scrollbar")}>
-        {children}
-        <SearchHighlight />
-      </main>
+      <div className={styles.editor}>
+        <PageTabs />
+        <Breadcrumb />
+        <main className={cn(styles.main, "scrollbar")}>
+          {children}
+          <SearchHighlight />
+        </main>
+      </div>
       {aside}
       {bottom}
       {footer}

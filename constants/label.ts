@@ -17,6 +17,10 @@ export const PAGES: Pages = {
   FILES: { param: PATHS.FILES, label: "파일" },
 };
 
+export const PAGE_MAP = new Map(
+  Object.values(PAGES).map((i) => [i.param, i.label]),
+);
+
 export const HOME_HEADINGS: Headings = {
   EXPERIENCE: { id: "experience", label: "경력", separator: "#" },
   PROJECTS: { id: "projects", label: "프로젝트", separator: "#" },

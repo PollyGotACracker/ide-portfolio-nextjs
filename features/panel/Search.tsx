@@ -10,7 +10,6 @@ import {
   setSearchOptions,
   type SearchOptions,
 } from "@/utils/search";
-import { cn } from "@/utils/cn";
 import styles from "./Search.module.css";
 
 const LEAD = 10;
@@ -59,7 +58,7 @@ export default function Search() {
   }
 
   return (
-    <Details title="search" showScrollbar>
+    <Details title="search" disabled showScrollbar>
       <form
         className={styles.inputWrapper}
         onSubmit={(event) => {
@@ -98,10 +97,7 @@ export default function Search() {
             </button>
           ))}
         </div>
-        <p
-          role="status"
-          className={cn(status.startsWith("Invalid") && styles.error)}
-        >
+        <p role="status" className={styles.status}>
           {status ||
             (results.length === 1
               ? "1 page"
@@ -130,7 +126,9 @@ export default function Search() {
                 key={i}
                 href={url}
                 scroll={url.includes("#")}
-                onNavigate={() => selectSearchResult({ query, ...flags }, url)}
+                onNavigate={(e) =>
+                  selectSearchResult({ query, ...flags }, url, e)
+                }
                 prefetch={false}
                 onClick={() => closeMobileSide()}
                 className={styles.match}

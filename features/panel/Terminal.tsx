@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./Terminal.module.css";
-import { JetBrains_Mono } from "next/font/google";
+import { Nanum_Gothic_Coding } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -9,12 +9,14 @@ import Link from "next/link";
 import { Log } from "@/types/Terminal";
 import { checkWindows } from "@/utils/checker";
 import terminal from "@/utils/terminal";
+import { getDisplayPath } from "@/utils/getPath";
 import { selectSearchResult } from "@/utils/search";
 import { cn } from "@/utils/cn";
 
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+const nanumGothicCoding = Nanum_Gothic_Coding({
+  weight: ["400", "700"],
+  variable: "--font-nanum-gothic-coding",
+  preload: false,
 });
 
 const DynamicPromptText = dynamic(() => Promise.resolve(PromptText), {
@@ -68,7 +70,7 @@ export default function Terminal() {
   }
   return (
     <div
-      className={cn(styles.terminal, jetBrainsMono.variable, "scrollbar")}
+      className={cn(styles.terminal, nanumGothicCoding.variable, "scrollbar")}
       ref={terminalRef}
     >
       <Logs logs={logs} isWindows={isWindows} />
@@ -123,7 +125,7 @@ function PromptText({
   path: string;
   isWindows: boolean | undefined;
 }) {
-  const displayPath = path === "/" ? "~" : `~${path}`;
+  const displayPath = path === "/" ? "~" : `~${getDisplayPath(path)}`;
   return (
     <p className={styles.prompt}>
       <span className={styles.user}>portfolio@guest</span>
@@ -148,7 +150,7 @@ function LogText({
         href={url}
         scroll={url.includes("#")}
         prefetch={false}
-        onNavigate={() => selectSearchResult(options, url)}
+        onNavigate={(e) => selectSearchResult(options, url, e)}
       >
         {text.slice(0, split)}
       </Link>

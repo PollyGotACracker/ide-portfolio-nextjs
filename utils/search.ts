@@ -5,6 +5,7 @@
  * 3. 본문 강조와 결과 이동에 사용할 현재 검색 조건 관리
  */
 
+import { navigateToSection } from "./navigateToSection";
 import { PATHS, searchPath, TOY_QUERY } from "@/constants/path";
 
 /** 검색 인덱스의 페이지 한 건. sections의 각 값은 같은 순서의 lines 행이 속한 섹션 id이다. */
@@ -121,13 +122,14 @@ export function setSearchOptions(
 }
 
 /** 선택한 결과의 검색 조건을 적용한다. 섹션 id가 없는 주소는 이동 후 첫 일치 위치로 스크롤하도록 예약한다. */
-export function selectSearchResult(options: SearchOptions, url: string) {
+export function selectSearchResult(
+  options: SearchOptions,
+  url: string,
+  event: { preventDefault: () => void },
+) {
   if (!url.includes("#")) return setSearchOptions(options, url);
   setSearchOptions(options);
-  // 현재 주소와 같은 결과를 다시 선택해도 섹션 위치로 이동한다.
-  if (url === location.pathname + location.search + location.hash) {
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }
+  navigateToSection(event, url);
 }
 
 /** 예약된 스크롤의 대상 주소이면 예약을 해제하고 true를 반환한다. 본문이 바뀌어도 스크롤은 한 번만 실행된다. */

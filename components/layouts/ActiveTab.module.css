@@ -1,0 +1,31 @@
+/* 헤더 탭과 하단 패널 탭의 활성 상태에 공통으로 사용하는 모양 */
+.activeTab {
+  z-index: 1;
+}
+
+/* 아래쪽 모서리를 바깥으로 둥글게 연결 */
+.activeTab::before,
+.activeTab::after {
+  content: "";
+  position: absolute;
+  bottom: var(--tab-corner-bottom, 0);
+  width: var(--border-radius-tab);
+  height: var(--border-radius-tab);
+  background: radial-gradient(
+    circle at var(--corner-x) 0,
+    transparent calc(var(--border-radius-tab) - 1px),
+    var(--border-color) calc(var(--border-radius-tab) - 1px)
+      var(--border-radius-tab),
+    var(--tab-background) var(--border-radius-tab)
+  );
+}
+
+.activeTab::before {
+  --corner-x: 0;
+  right: 100%;
+}
+
+.activeTab::after {
+  --corner-x: 100%;
+  left: 100%;
+}

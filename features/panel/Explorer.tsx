@@ -12,8 +12,11 @@ import {
   EXTERNAL_LINKS,
 } from "@/constants/label";
 import Details from "@/components/Details";
-import Codicon from "@/components/Codicon";
+import { RiFolderFill, RiFolderOpenFill } from "react-icons/ri";
+import { ExternalLink } from "pixelarticons/react";
+import FileIcon from "@/components/FileIcon";
 import { cn } from "@/utils/cn";
+import { navigateToSection } from "@/utils/navigateToSection";
 
 export default function Explorer() {
   const { closeMobileSide } = usePanel();
@@ -38,8 +41,8 @@ export default function Explorer() {
         )}
         className={styles.menu}
         title={<div className={styles.menuLink}>{page.label}</div>}
-        openIcon={<Codicon name="folder-opened" />}
-        closeIcon={<Codicon name="folder" />}
+        openIcon={<RiFolderOpenFill className={styles.icon} color="var(--color-icon-blue)" />}
+        closeIcon={<RiFolderFill className={styles.icon} color="var(--color-icon-blue)" />}
         initialOpen={isActive}
         showTransition={false}
       >
@@ -52,24 +55,26 @@ export default function Explorer() {
     param: Page["param"],
     menu: SubPage[],
     external = false,
-    download = false,
   ) {
     return (
       <ul className={styles.submenuList}>
         {menu.map(({ id, label, separator }) => {
-          const isActive = activeId === id;
+          const isActive = !!id && activeId === id;
           const href = `${param}${separator}${id}`;
 
           return (
             <li
               className={cn(
                 styles.submenu,
-                styles.border,
                 isActive && styles.active,
               )}
               key={id}
             >
-              <MenuLink href={href} external={external} download={download}>
+              <MenuLink
+                href={href}
+                icon={id || "blog"}
+                external={external}
+              >
                 {label}
               </MenuLink>
             </li>
@@ -81,6 +86,9 @@ export default function Explorer() {
 
   return (
     <>
+      <Details title="explorer" disabled>
+        {null}
+      </Details>
       <Details title="pages" onClick={handleOptionalClose}>
         <nav>
           {renderPage(PAGES.HOME, HomeHeadings)}
@@ -92,17 +100,19 @@ export default function Explorer() {
                 className={cn(styles.submenu, isActive && styles.active)}
                 key={e.id}
               >
-                <MenuLink href={href}>{e.label}</MenuLink>
+                <MenuLink href={href} icon={e.id}>
+                  {e.label}
+                </MenuLink>
               </li>
             );
           })}
         </nav>
       </Details>
-      <Details title="external links">
-        {renderSubpages(PAGES.BLOG.param, ExternalLinks, true, false)}
-      </Details>
       <Details title="documents">
-        {renderSubpages(PAGES.FILES.param, Files, false, false)}
+        {renderSubpages(PAGES.FILES.param, Files)}
+      </Details>
+      <Details title="external links">
+        {renderSubpages(PAGES.BLOG.param, ExternalLinks, true)}
       </Details>
     </>
   );
@@ -110,30 +120,36 @@ export default function Explorer() {
 
 interface MenuLinkProps {
   href: string;
+  icon: string;
   children: React.ReactNode;
   external?: boolean;
-  download?: boolean;
 }
 function MenuLink({
   href,
+  icon,
   children,
   external = false,
-  download = false,
 }: MenuLinkProps) {
-  return !download ? (
+  return (
     <Link
       className={styles.submenuLink}
       href={href}
+      // 모달로 열리는 문서는 뒤 화면의 스크롤 위치 유지
+      scroll={!href.startsWith(PAGES.FILES.param)}
+      onNavigate={(e) => navigateToSection(e, href)}
       target={!external ? "_self" : "_blank"}
     >
-      {!external ? <Codicon name="file" /> : <Codicon name="go-to-file" />}
+      <FileIcon name={icon} className={styles.icon} />
       {children}
+      {external && (
+        <ExternalLink
+          className={styles.external}
+          width={16}
+          role="img"
+          aria-label="외부 사이트"
+        />
+      )}
     </Link>
-  ) : (
-    <a className={styles.submenuLink} href={href} download>
-      <Codicon name="attach" />
-      {children}
-    </a>
   );
 }
 

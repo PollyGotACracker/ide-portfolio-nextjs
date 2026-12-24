@@ -1,28 +1,21 @@
 "use client";
 
 import styles from "./Header.module.css";
-import { useSyncExternalStore } from "react";
+import useClientValue from "@/hooks/useClientValue";
 import { usePanel } from "@/providers/PanelProvider";
 import CONFIG from "@/constants/config";
 import { checkWindows } from "@/utils/checker";
 import ButtonChip from "@/components/ButtonChip";
-import { ArrowLeftBox, ArrowRightBox } from "pixelarticons/react";
+import ArrowLeft from "@/components/svgs/ArrowLeft";
 import LayoutPanel from "@/components/svgs/LayoutPanel";
-import LayoutSidebarRight from "@/components/svgs/LayoutSidebarRight";
+import LayoutSidebarLeft from "@/components/svgs/LayoutSidebarLeft";
 import { cn } from "@/utils/cn";
 
-const subscribe = () => () => {};
-const getSnapshot = () => checkWindows();
-const getServerSnapshot = () => undefined;
 const ICON_SIZE = { width: 20, height: 20 };
 
 export default function Header() {
   const { toggleBottom, toggleSide, goHome, goBack, goForward } = usePanel();
-  const isWindows = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
+  const isWindows = useClientValue(checkWindows, undefined);
 
   const TITLE_GO_BACK = isWindows ? "Alt+LeftArrow" : "Ctrl+-";
   const TITLE_GO_FOR = isWindows ? "Alt+RightArrow" : "Ctrl+Shift+-";
@@ -37,14 +30,14 @@ export default function Header() {
           onClick={goBack}
           title={`Go Back (${TITLE_GO_BACK})`}
         >
-          <ArrowLeftBox {...ICON_SIZE} />
+          <ArrowLeft {...ICON_SIZE} />
         </ButtonChip>
         <ButtonChip
           className={styles.historyButton}
           onClick={goForward}
           title={`Go Forward (${TITLE_GO_FOR})`}
         >
-          <ArrowRightBox {...ICON_SIZE} />
+          <ArrowLeft {...ICON_SIZE} style={{ transform: "scaleX(-1)" }} />
         </ButtonChip>
       </div>
       <ButtonChip className={styles.title} onClick={goHome}>
@@ -63,7 +56,7 @@ export default function Header() {
           onClick={toggleSide}
           title={`Toggle Side Bar (${TITLE_SIDE})`}
         >
-          <LayoutSidebarRight {...ICON_SIZE} />
+          <LayoutSidebarLeft {...ICON_SIZE} />
         </ButtonChip>
       </div>
     </header>

@@ -86,7 +86,11 @@ export interface CourseType {
 }
 
 /* Bottom: Problems */
-export type ProblemType = string;
+export interface ProblemType {
+  /** error: 경고(원형 X), warning: 주의(삼각형 !) */
+  type: "error" | "warning";
+  message: string;
+}
 
 /* Bottom: Output */
 export interface OutputType {

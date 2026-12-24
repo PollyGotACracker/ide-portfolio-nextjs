@@ -1,7 +1,8 @@
 "use client";
 
 import styles from "./SidePanel.module.css";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePanel } from "@/providers/PanelProvider";
 import Codicon from "@/components/Codicon";
 import { cn } from "@/utils/cn";
 
@@ -18,7 +19,15 @@ export default function SidePanel({
   sourceControl,
   extensions,
 }: SidePanelProps) {
+  const { showSide } = usePanel();
   const [activeMenu, setActiveMenu] = useState<Menu>("explorer");
+  const searchRef = useRef<HTMLDivElement>(null);
+
+  // Search는 숨긴 상태로 유지되므로 표시될 때마다 입력창에 포커스
+  useEffect(() => {
+    if (activeMenu !== "search" || !showSide) return;
+    searchRef.current?.querySelector("input")?.focus({ preventScroll: true });
+  }, [activeMenu, showSide]);
 
   const MENU_CONFIG = {
     explorer: { icon: "files", name: "Files", scrollbar: true, comp: explorer },
@@ -65,7 +74,9 @@ export default function SidePanel({
         )}
       >
         {activeMenu !== "search" && MENU_CONFIG[activeMenu].comp}
-        <div hidden={activeMenu !== "search"}>{search}</div>
+        <div ref={searchRef} hidden={activeMenu !== "search"}>
+          {search}
+        </div>
       </div>
     </aside>
   );

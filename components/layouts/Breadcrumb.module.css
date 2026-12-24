@@ -1,0 +1,19 @@
+.breadcrumb {
+  grid-area: breadcrumb;
+  display: flex;
+  align-items: center;
+  column-gap: 4px;
+  padding: 0 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  color: var(--item-color);
+  background-color: var(--background-main);
+  font-size: var(--font-size-rem-80);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 5px;
+}

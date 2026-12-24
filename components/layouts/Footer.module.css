@@ -4,7 +4,6 @@
   height: 100%;
   display: flex;
   background-color: var(--background);
-  border-top: 1px solid var(--border-color);
 }
 
 .wrapper {
@@ -18,9 +17,9 @@
   margin-left: auto;
 }
 
-.wrapper > *:not(.repoLink) {
+.wrapper > * {
   font-size: var(--font-size-rem-80);
-  opacity: 0.6;
+  opacity: 0.65;
   height: 100%;
   cursor: default;
 }
@@ -38,14 +37,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--primary);
-  width: 40px;
-  color: #fff;
+  width: 30px;
 }
 
-.repoLink:hover,
-.repoLink:focus {
-  background-color: var(--primary-light);
+.wrapper > .repoLink {
+  cursor: pointer;
 }
 
 .item {
@@ -60,9 +56,17 @@
   font-size: var(--font-size-rem-100);
 }
 
-.highlight:hover,
-.highlight:focus {
-  background-color: var(--item-background-active);
+/* 푸터의 위아래 경계에서 각각 4px 간격 */
+.wrapper > .highlight {
+  height: calc(100% - 8px);
+  margin: 4px 2px;
+  border-radius: var(--border-radius);
+}
+
+.wrapper > .highlight:hover,
+.wrapper > .highlight:focus {
+  opacity: 1;
+  background-color: var(--item-background-hover);
 }
 
 .icon.bell {

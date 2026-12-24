@@ -21,25 +21,40 @@ export default function Extensions() {
   const { themeState, toggleTheme } = useTheme();
   const { fontSizeState, toggleFontSize } = useFontSize();
 
+  const extensions: ExtensionProps[] = [
+    {
+      name: "UI Theme",
+      onToggle: toggleTheme,
+      state: themeState,
+      onValue: "dark",
+      offValue: "light",
+      icon: <IoInvertMode />,
+    },
+    {
+      name: "Font Size",
+      onToggle: toggleFontSize,
+      state: fontSizeState,
+      onValue: "large",
+      offValue: "medium",
+      icon: <RiFontSize2 />,
+    },
+  ];
+
   return (
-    <Details title="installed" showScrollbar={true}>
+    <Details
+      title={
+        <>
+          installed
+          <span className={styles.badge}>{extensions.length}</span>
+        </>
+      }
+      disabled
+      showScrollbar={true}
+    >
       <ul className={styles.extList}>
-        <Extension
-          name="UI Theme"
-          onToggle={toggleTheme}
-          state={themeState}
-          onValue="dark"
-          offValue="light"
-          icon={<IoInvertMode />}
-        />
-        <Extension
-          name="Font Size"
-          onToggle={toggleFontSize}
-          state={fontSizeState}
-          onValue="large"
-          offValue="medium"
-          icon={<RiFontSize2 />}
-        />
+        {extensions.map((extension) => (
+          <Extension key={extension.name} {...extension} />
+        ))}
       </ul>
     </Details>
   );
@@ -62,10 +77,7 @@ function Extension({
       >{`current: ${state ? onValue : offValue}`}</p>
       <Button
         onClick={onToggle}
-        className={cn(
-          styles.extButton,
-          !state && styles.inactive,
-        )}
+        className={cn(styles.extButton, !state && styles.inactive)}
       >
         {state ? "Enabled" : "Disabled"}
       </Button>

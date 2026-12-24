@@ -6,13 +6,9 @@
   height: 100%;
   overflow: auto;
   white-space: pre-wrap;
-  padding: 0 calc(var(--bottom-padding-inner) + 4px) 4px
+  /* 위아래 여백은 스크롤바 양 끝의 간격과 동일 */
+  padding: 8px calc(var(--bottom-padding-inner) + 4px) 8px
     var(--bottom-padding-inner);
-}
-
-.release {
-  border: 1px solid var(--border-color-secondary);
-  box-shadow: 4px 4px 0 rgba(var(--alpha-rgb), 0.06);
 }
 
 .version {

@@ -5,6 +5,7 @@
   overflow: hidden;
   display: flex;
   flex-wrap: nowrap;
+  background-color: var(--background-panel-tabs);
 }
 
 .tabList {
@@ -12,55 +13,73 @@
   overflow-x: auto;
   overflow-y: hidden;
   display: flex;
+  /* 마지막 활성 탭의 바깥쪽 모서리(6px) 때문에 가로 스크롤이 생기지 않도록 확보한 공간 */
+  padding-right: var(--border-radius-tab);
+  /* 탭 사이에서 끊기지 않는 아래쪽 선. 활성 탭의 배경이 덮음 */
+  box-shadow: inset 0 -1px var(--border-color);
 }
 
 .tab {
-  width: 140px;
+  min-width: 140px;
   height: 100%;
-  padding-left: 10px;
-  overflow: hidden;
+  padding: 0 12px 0 10px;
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   column-gap: 5px;
   font-size: var(--font-size-rem-90);
   user-select: none;
   color: var(--item-color);
-  border-top: 1px solid transparent;
-  border-bottom: 1px solid var(--border-color);
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-tab) var(--border-radius-tab) 0 0;
   background-color: transparent;
 }
 
 .tab:not(.active):not(.lost):hover {
-  background-color: var(--item-background-hover);
   color: var(--item-color-active);
 }
 
+.tab:not(.active):not(.lost):hover::before {
+  content: "";
+  position: absolute;
+  /* 탭 줄의 위아래 경계에서 각각 3px 간격 */
+  inset: 3px 2px 3px;
+  z-index: -1;
+  border-radius: var(--border-radius);
+  background-color: var(--item-background-hover);
+}
+
 .tab svg {
-  width: 18px;
+  flex: none;
+  width: 16px;
 }
 
 .tabLabel {
-  max-width: 70%;
-  overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-li:not(:last-child) .tab {
-  border-right: 1px solid var(--border-color);
 }
 
 .tab.active,
 .tab.lost {
-  background-color: var(--background-main);
-  border-top: 1px solid var(--primary);
-  border-bottom: 1px solid transparent;
+  --tab-background: var(--background-main);
+  /* 탭의 아래쪽 테두리까지 덮도록 조정 */
+  --tab-corner-bottom: -1px;
+  background-color: var(--tab-background);
+  border-color: var(--border-color);
+  border-bottom-color: transparent;
   color: var(--foreground);
 }
 
-.tab:not(.lost) svg {
-  color: var(--primary);
+/* 패널 왼쪽 테두리와 붙는 첫 번째 탭 */
+li:first-child > .tab.active,
+.tab.lost {
+  border-left-color: transparent;
+  border-top-left-radius: 0;
+}
+
+li:first-child > .tab.active::before,
+.tab.lost::before {
+  display: none;
 }
 
 .rightWrapper {
@@ -70,14 +89,33 @@ li:not(:last-child) .tab {
   display: flex;
   justify-content: end;
   align-items: center;
-  border-left: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
-  background-color: var(--background);
+  background-color: var(--background-panel-tabs);
   padding: 0 5px;
 }
 
-.download {
+a.download {
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+}
+
+/* 모바일 (768px 이하) */
+@media (max-width: 768px) {
+  .tab {
+    min-width: 0;
+  }
+
+  /* 탭이 적어도 구분선이 다운로드 버튼 바로 왼쪽에 오도록 탭 목록이 남는 너비를 차지 */
+  .tabList {
+    flex-grow: 1;
+  }
+
+  .rightWrapper {
+    flex-grow: 0;
+    border-left: 1px solid var(--border-color-tab);
+  }
 }

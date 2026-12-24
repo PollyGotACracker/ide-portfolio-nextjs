@@ -22,7 +22,7 @@ export default function Footer({ data, commit }: FooterProps) {
         <Link
           href={data.html_url}
           target="_blank"
-          className={styles.repoLink}
+          className={cn(styles.repoLink, styles.highlight)}
           title="Open a Repository"
         >
           <Codicon name="repo" className={styles.icon} />
@@ -81,7 +81,7 @@ function CommitTime({
       title={`${name}, ${message}`}
     >
       <FaCodeCommit className={styles.icon} />
-      <TimeAgo date={date} locale="en" />
+      <TimeAgo date={date} />
     </div>
   );
 }

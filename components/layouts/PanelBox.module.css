@@ -1,0 +1,17 @@
+/* 둥근 테두리 패널. 활성 탭의 위쪽 테두리와 겹치도록 테두리를 내용 위에 표시 */
+.panelBox {
+  position: relative;
+  overflow: hidden;
+  padding: 0 var(--panel-border) var(--panel-border);
+  border-radius: var(--panel-radius);
+}
+
+.panelBox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: var(--panel-border) solid var(--panel-border-color);
+  border-radius: inherit;
+  pointer-events: none;
+}

@@ -6,7 +6,8 @@
   height: 100%;
   overflow: auto;
   white-space: pre-wrap;
-  padding: 0 calc(var(--bottom-padding-inner) + 4px) 4px
+  /* 위아래 여백은 스크롤바 양 끝의 간격과 동일 */
+  padding: 8px calc(var(--bottom-padding-inner) + 4px) 8px
     var(--bottom-padding-inner);
 }
 
@@ -14,12 +15,25 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
-  border: 1px solid var(--border-color-secondary);
-  background: rgba(var(--alpha-rgb), 0.035);
-  box-shadow: 4px 4px 0 rgba(var(--alpha-rgb), 0.06);
+  min-height: 32px;
+  padding: 3px 10px;
+}
+
+.item::before {
+  background-image: linear-gradient(
+    rgba(var(--alpha-rgb), 0.035),
+    rgba(var(--alpha-rgb), 0.035)
+  );
 }
 
 .item > svg {
   flex-shrink: 0;
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.warning {
+  color: var(--color-warning);
 }

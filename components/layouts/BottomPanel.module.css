@@ -1,39 +1,57 @@
 .bottom {
+  composes: panelBox from "./PanelBox.module.css";
+  --bottom-tabs-size: 34px;
   --bottom-padding-inner: 10px;
   grid-area: bottom;
-  overflow: hidden;
-  padding: var(--bottom-padding) 0;
-  border-top: 1px solid transparent;
-  border-color: var(--bottom-border-color);
+  margin: var(--panel-gap) var(--panel-gap) 0;
+  visibility: var(--bottom-visibility);
   transition: var(--bottom-transition);
 }
 
 .menuList {
   display: flex;
-  column-gap: 5px;
-  padding: 0 var(--bottom-padding-inner);
+  align-items: center;
+  height: var(--bottom-tabs-size);
+  padding-right: var(--bottom-padding-inner);
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--background-panel-tabs);
 }
 
 .content {
-  padding-top: 10px;
-  height: calc(100% - 26px);
+  height: calc(100% - var(--bottom-tabs-size));
+  background-color: var(--background-panel);
   font-size: var(--font-size-rem-90);
   line-height: 1.2;
 }
 
 button.menuButton {
+  position: relative;
+  isolation: isolate;
+  align-self: flex-end;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   width: auto;
-  height: 25px;
-  padding: 5px 8px;
+  height: var(--bottom-tabs-size);
+  margin-bottom: -1px;
+  /* 탭 줄의 세로 중앙에 글자를 맞춤 */
+  padding: 0 14px 1px;
   background-color: transparent;
   color: var(--item-color);
   font-size: var(--font-size-sm);
-  border: none;
-  border-radius: 4px;
-  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--border-radius-tab) var(--border-radius-tab) 0 0;
+  transition: color 0.2s ease-in-out;
+}
+
+/* 비활성 탭 사이 구분선 */
+button.menuButton:not(.active) + button.menuButton:not(.active)::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  height: 14px;
+  border-left: 1px solid var(--border-color-tab);
 }
 
 button.menuButton:hover,
@@ -41,20 +59,49 @@ button.menuButton:focus {
   color: var(--item-color-active);
 }
 
+button.menuButton:not(.active):hover::after {
+  content: "";
+  position: absolute;
+  /* 탭 줄의 위아래 경계에서 각각 4px 간격 */
+  inset: 3px 2px 5px;
+  z-index: -1;
+  border-radius: var(--border-radius);
+  background-color: var(--item-background-hover);
+}
+
 button.menuButton.active {
-  background-color: var(--item-background-active);
+  --tab-background: var(--background-panel);
+  background-color: var(--tab-background);
+  border-color: var(--border-color);
   color: var(--item-color-active);
 }
 
+/* 패널 왼쪽 테두리와 붙는 첫 번째 탭 */
+button.menuButton.active:first-child {
+  border-left-color: transparent;
+  border-top-left-radius: 0;
+}
+
+button.menuButton.active:first-child::before {
+  display: none;
+}
+
 button.closeButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
   margin-left: auto;
-  padding: 5px;
-  border-radius: 4px;
+  padding: 0;
+  color: var(--item-color);
+  border-radius: var(--border-radius);
   background-color: transparent;
   border: none;
   transition: all 0.2s ease-in-out;
 }
 
 button.closeButton:hover {
+  color: var(--item-color-active);
   background-color: var(--item-background-hover);
 }
