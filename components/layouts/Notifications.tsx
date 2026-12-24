@@ -52,7 +52,7 @@ export default function Notifications({ posts }: NotificationsProps) {
           type="button"
           className={styles.button}
           popoverTarget={POPOVER_ID}
-          aria-label={showDot ? "알림, 새 글 있음" : "알림"}
+          aria-label={showDot ? "Notifications, new posts available" : "Notifications"}
         >
           <Codicon name={showDot ? "bell-dot" : "bell"} />
         </button>
@@ -60,17 +60,17 @@ export default function Notifications({ posts }: NotificationsProps) {
       <section
         id={POPOVER_ID}
         popover="auto"
-        aria-label="블로그 새 글"
+        aria-label="New Blog Posts"
         className={cn(styles.popover, "scrollbar")}
         onToggle={handleToggle}
       >
-        <h2 className={styles.title}>블로그 새 글</h2>
+        <h2 className={styles.title}>New Blog Posts</h2>
         {posts.length ? (
-          <ul>
+          <ul className={styles.list}>
             {posts.map(({ title, link, date }) => (
               <li key={link}>
                 <Link className={styles.post} href={link} target="_blank">
-                  <span>{title}</span>
+                  <span className={styles.postTitle}>{title}</span>
                   <time className={styles.date} dateTime={date}>
                     {date}
                   </time>
@@ -79,14 +79,14 @@ export default function Notifications({ posts }: NotificationsProps) {
             ))}
           </ul>
         ) : (
-          <p className={styles.empty}>새 글을 불러오지 못했습니다.</p>
+          <p className={styles.empty}>Failed to load new posts.</p>
         )}
         <Link
           className={styles.blogLink}
           href={PATHS.EXTERNAL_BLOG}
           target="_blank"
         >
-          블로그 열기
+          Open Blog
         </Link>
       </section>
     </div>

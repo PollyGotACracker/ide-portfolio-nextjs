@@ -15,27 +15,37 @@
   width: min(360px, calc(100vw - var(--popover-side) * 2));
   max-height: calc(100dvh - var(--header-size) - var(--footer-size) - 16px);
   overflow-y: auto;
-  padding: 8px;
   border: var(--panel-border) solid var(--border-color-tab);
   border-radius: var(--panel-radius);
   color: var(--foreground);
   background-color: var(--background-panel);
   box-shadow: 0 4px 16px rgba(var(--rgb-dark), 0.2);
-  font-size: var(--font-size-rem-90);
+}
+
+/* 푸터 툴팁과 안쪽 여백을 같게 표시 */
+.title,
+.blogLink {
+  padding: 8px;
+  text-box: trim-both cap alphabetic;
 }
 
 .title {
-  padding: 4px 8px;
   color: var(--item-color);
-  font-size: var(--font-size-rem-80);
+}
+
+.list {
+  border-top: 1px solid var(--border-color-tab);
+}
+
+.list > li {
+  border-bottom: 1px solid var(--border-color-tab);
 }
 
 .post {
   display: flex;
   justify-content: space-between;
   column-gap: 12px;
-  padding: 6px 8px;
-  border-radius: var(--border-radius);
+  padding: 4px 8px;
 }
 
 .post:hover,
@@ -43,20 +53,24 @@
   background-color: var(--item-background-hover);
 }
 
+.postTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .date {
   flex-shrink: 0;
   color: var(--item-color);
-  font-size: var(--font-size-rem-80);
   line-height: inherit;
 }
 
 .empty {
-  padding: 6px 8px;
+  padding: 4px 8px;
 }
 
 .blogLink {
-  display: inline-block;
-  padding: 6px 8px;
+  display: block;
   color: var(--color-anchor);
 }
 
