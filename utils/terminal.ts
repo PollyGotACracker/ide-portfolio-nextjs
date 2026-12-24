@@ -88,7 +88,7 @@ export class CreateTerminal {
           setSearchOptions(options);
           const lines = pages.flatMap(({ href, matches }) =>
             matches.map(({ text, url }) => ({
-              text: `${href}: ${text}`,
+              text: `${decodeURI(href)}: ${text}`,
               url,
               options,
             })),

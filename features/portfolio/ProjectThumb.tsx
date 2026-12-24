@@ -9,20 +9,18 @@ import { ProjectTypeValue } from "@/types/Data";
 
 interface ProjectThumbProps {
   title: string;
-  id: string | number;
   image?: string;
   type: ProjectTypeValue;
 }
 
 export default function ProjectThumb({
   title,
-  id,
   image,
   type,
 }: ProjectThumbProps) {
   return (
     <Link
-      href={`${PATHS.PROJECTS}/${id}${TOY_QUERY}`}
+      href={`${PATHS.PROJECTS}/${encodeURIComponent(title)}${TOY_QUERY}`}
       prefetch={false}
       scroll={false}
       className={cn(cardStyles.card, styles.thumb)}

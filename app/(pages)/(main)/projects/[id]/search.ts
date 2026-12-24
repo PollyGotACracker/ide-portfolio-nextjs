@@ -2,10 +2,11 @@
 
 import { FILES } from "@/constants/dir";
 import { TOY_QUERY } from "@/constants/path";
+import type { ProjectType } from "@/types/Data";
 
 export default async function searchParams({ readJson }: {
-  readJson: (file: string) => Promise<unknown[]>;
+  readJson: (file: string) => Promise<ProjectType[]>;
 }) {
   const toys = await readJson(FILES.PROJECTS_TOY);
-  return toys.map((_, id) => id + TOY_QUERY);
+  return toys.map(({ title }) => encodeURIComponent(title) + TOY_QUERY);
 }

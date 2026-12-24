@@ -9,6 +9,15 @@ export function getLastPathId(pathname: string) {
   return segments.slice(2).join("/");
 }
 
+/** 화면에 표시할 주소. 형식이 잘못되어 디코딩할 수 없는 주소는 그대로 반환 */
+export function getDisplayPath(pathname: string) {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
+}
+
 export function getPathHref(path: string, separator: Separator, id: string) {
   return `${path}${separator}${id}`;
 }
