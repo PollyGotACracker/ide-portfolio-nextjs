@@ -46,7 +46,7 @@ export class CreateTerminal {
       },
       about() {
         return [
-          `> ${CONFIG.NICKNAME}'s Portfolio v1.0`,
+          `> ${CONFIG.NICKNAME}'s Portfolio v2.0`,
           `> Frontend Developer`,
           `> Contact: ${CONFIG.NEXT_PUBLIC_EMAIL}`,
         ].join("\n");
