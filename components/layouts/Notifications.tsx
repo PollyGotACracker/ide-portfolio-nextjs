@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import useClientValue from "@/hooks/useClientValue";
 import Codicon from "@/components/Codicon";
+import FooterTooltip from "./FooterTooltip";
 import { PATHS } from "@/constants/path";
 import { BlogPost } from "@/types/Blog";
 import { cn } from "@/utils/cn";
@@ -28,13 +29,9 @@ function saveSeenLinks(posts: BlogPost[]) {
 
 interface NotificationsProps {
   posts: BlogPost[];
-  className?: string;
 }
 
-export default function Notifications({
-  posts,
-  className,
-}: NotificationsProps) {
+export default function Notifications({ posts }: NotificationsProps) {
   const [isChecked, setIsChecked] = useState(false);
   const hasUnseenPost = useClientValue(() => {
     const seenLinks = readSeenLinks();
@@ -49,16 +46,17 @@ export default function Notifications({
   }
 
   return (
-    <div className={className}>
-      <button
-        type="button"
-        className={styles.button}
-        popoverTarget={POPOVER_ID}
-        title="Notifications"
-        aria-label={showDot ? "알림, 새 글 있음" : "알림"}
-      >
-        <Codicon name={showDot ? "bell-dot" : "bell"} />
-      </button>
+    <div>
+      <FooterTooltip info="Notifications">
+        <button
+          type="button"
+          className={styles.button}
+          popoverTarget={POPOVER_ID}
+          aria-label={showDot ? "알림, 새 글 있음" : "알림"}
+        >
+          <Codicon name={showDot ? "bell-dot" : "bell"} />
+        </button>
+      </FooterTooltip>
       <section
         id={POPOVER_ID}
         popover="auto"

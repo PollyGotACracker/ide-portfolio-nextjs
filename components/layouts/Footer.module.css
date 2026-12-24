@@ -1,7 +1,11 @@
 .footer {
+  /* 패널 테두리의 안쪽으로 상하좌우 같은 간격(--panel-gap)을 두기 위한 화면 좌우 여백 */
+  --popover-side: calc(var(--panel-gap) * 2);
   grid-area: footer;
   width: 100%;
   height: 100%;
+  /* 양 끝 버튼의 바깥 여백(2px)과 더해 툴팁의 좌우 끝과 맞춤 */
+  padding: 0 calc(var(--popover-side) - 2px);
   display: flex;
   background-color: var(--background);
 }
@@ -24,11 +28,6 @@
   cursor: default;
 }
 
-.wrapper > *:hover,
-.wrapper > *:focus {
-  opacity: 0.8;
-}
-
 .wrapper .icon {
   font-size: var(--font-size-rem-100);
 }
@@ -38,33 +37,76 @@
   justify-content: center;
   align-items: center;
   width: 30px;
-}
-
-.wrapper > .repoLink {
-  cursor: pointer;
+  height: 100%;
 }
 
 .item {
   display: flex;
   justify-content: center;
   align-items: center;
+  height: 100%;
   padding: 0 10px;
   column-gap: 5px;
+  /* 설명만 표시하는 항목이므로 버튼의 기본 pointer 제외 */
+  cursor: default;
 }
 
 .item > .icon {
   font-size: var(--font-size-rem-100);
 }
 
+.tooltip {
+  height: 100%;
+  anchor-name: --footer-item;
+  anchor-scope: --footer-item;
+}
+
+.info {
+  position: fixed;
+  inset: auto auto calc(var(--footer-size) + var(--panel-gap))
+    var(--popover-side);
+  max-width: min(400px, calc(100vw - var(--popover-side) * 2));
+  padding: 8px;
+  /* 글자 위아래의 줄 간격을 제외해 안쪽 여백을 상하좌우 같게 표시 */
+  text-box: trim-both cap alphabetic;
+  /* popover 기본값(auto)으로 스크롤바가 표시되는 것을 방지 */
+  overflow: visible;
+  border: var(--panel-border) solid var(--border-color-tab);
+  border-radius: var(--panel-radius);
+  color: var(--foreground);
+  background-color: var(--background-panel);
+  box-shadow: 0 4px 16px rgba(var(--rgb-dark), 0.2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* anchor positioning 미지원 브라우저에서는 오른쪽 항목의 설명을 오른쪽 끝에 표시 */
+.wrapper:last-child .info {
+  right: var(--popover-side);
+  left: auto;
+}
+
+/* 높이는 푸터 윗변 기준으로 통일하고 가로는 항목 가운데에 맞춤. 화면을 벗어나면 안쪽으로 이동 */
+@supports (justify-self: anchor-center) {
+  .wrapper .info,
+  .wrapper:last-child .info {
+    position-anchor: --footer-item;
+    justify-self: anchor-center;
+    right: 0;
+    left: 0;
+    margin: 0 var(--popover-side);
+  }
+}
+
 /* 푸터의 위아래 경계에서 각각 4px 간격 */
-.wrapper > .highlight {
+.wrapper > * {
   height: calc(100% - 8px);
   margin: 4px 2px;
   border-radius: var(--border-radius);
 }
 
-.wrapper > .highlight:hover,
-.wrapper > .highlight:focus {
+.wrapper > *:hover,
+.wrapper > *:has(:focus-visible) {
   opacity: 1;
   background-color: var(--item-background-hover);
 }
@@ -83,6 +125,6 @@
 @media (min-width: 769px) {
   .name,
   .lang {
-    display: flex;
+    display: block;
   }
 }

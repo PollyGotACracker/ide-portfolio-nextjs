@@ -1,13 +1,14 @@
 "use client";
 
 import styles from "./Footer.module.css";
+import { useId } from "react";
 import Link from "next/link";
 import TimeAgo from "@/components/TimeAgo";
 import { LuGitBranch } from "react-icons/lu";
 import { FaCodeCommit } from "react-icons/fa6";
 import Codicon from "@/components/Codicon";
+import FooterTooltip from "./FooterTooltip";
 import Notifications from "./Notifications";
-import { cn } from "@/utils/cn";
 import { RepoInfo, Commit } from "@/types/Github";
 import { BlogPost } from "@/types/Blog";
 
@@ -23,69 +24,78 @@ export default function Footer({ data, commit, posts }: FooterProps) {
       <div className={styles.wrapper}>
         {data && (
           <>
-            <Link
-              href={data.html_url}
-              target="_blank"
-              className={cn(styles.repoLink, styles.highlight)}
-              title="Open a Repository"
-            >
-              <Codicon name="repo" className={styles.icon} />
-            </Link>
-            <div
-              className={cn(styles.branch, styles.item, styles.highlight)}
-              title={`${data.name} (Git) - ${data.default_branch}`}
-            >
+            <FooterTooltip info="Open a Repository">
+              <Link
+                href={data.html_url}
+                target="_blank"
+                className={styles.repoLink}
+                aria-label="Open a Repository"
+              >
+                <Codicon name="repo" className={styles.icon} />
+              </Link>
+            </FooterTooltip>
+            <InfoItem info={`${data.name} (Git) - ${data.default_branch}`}>
               <LuGitBranch />
               <span>{data.default_branch}</span>
-            </div>
-            <div
-              className={cn(styles.name, styles.item)}
-              title={`Current workspace: ${data.name}`}
+            </InfoItem>
+            <InfoItem
+              className={styles.name}
+              info={`Current workspace: ${data.name}`}
             >
               {data.name}
-            </div>
+            </InfoItem>
           </>
         )}
       </div>
       <div className={styles.wrapper}>
         {data && commit && (
           <CommitTime
-            name={commit.commit.author.name}
             message={commit.commit.message}
             date={commit.commit.author.date}
           />
         )}
         {data && (
-          <div
-            className={cn(styles.lang, styles.item, styles.highlight)}
-            title="Language"
-          >
+          <InfoItem className={styles.lang} info="Language">
             <Codicon name="json" className={styles.icon} />
             <span>{data.language}</span>
-          </div>
+          </InfoItem>
         )}
-        <Notifications posts={posts} className={styles.highlight} />
+        <Notifications posts={posts} />
       </div>
     </footer>
   );
 }
 
-function CommitTime({
-  name,
-  message,
-  date,
-}: {
-  name: string;
-  message: string;
-  date: string;
-}) {
+function CommitTime({ message, date }: { message: string; date: string }) {
   return (
-    <div
-      className={cn(styles.commit, styles.item)}
-      title={`${name}, ${message}`}
-    >
+    <InfoItem className={styles.commit} info={message}>
       <FaCodeCommit className={styles.icon} />
       <TimeAgo date={date} />
-    </div>
+    </InfoItem>
+  );
+}
+
+// 터치와 키보드로 누르면 설명을 표시
+function InfoItem({
+  info,
+  className,
+  children,
+}: {
+  info: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const id = useId();
+  return (
+    <FooterTooltip id={id} info={info} className={className}>
+      <button
+        type="button"
+        className={styles.item}
+        popoverTarget={id}
+        aria-describedby={id}
+      >
+        {children}
+      </button>
+    </FooterTooltip>
   );
 }

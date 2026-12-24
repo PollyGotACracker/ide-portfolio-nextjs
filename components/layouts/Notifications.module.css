@@ -10,8 +10,9 @@
 
 .popover {
   position: fixed;
-  inset: auto var(--panel-gap) calc(var(--footer-size) + var(--panel-gap)) auto;
-  width: min(360px, calc(100vw - var(--panel-gap) * 2));
+  inset: auto var(--popover-side) calc(var(--footer-size) + var(--panel-gap))
+    auto;
+  width: min(360px, calc(100vw - var(--popover-side) * 2));
   max-height: calc(100dvh - var(--header-size) - var(--footer-size) - 16px);
   overflow-y: auto;
   padding: 8px;
