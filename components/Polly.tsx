@@ -2,25 +2,27 @@
 
 import { useEffect, useRef } from "react";
 import { preload } from "react-dom";
-import { useActiveId } from "@/providers/ActiveIdProvider";
+import { throttle } from "@/utils/throttle";
 import styles from "./Polly.module.css";
 
-const RUN_SPEED = 600; // px/s
+const RUN_SPEED = 300; // px/s
+const SCROLL_THROTTLE = 100; // ms
+// 이동할 제목을 찾을 때 화면 아래쪽에서 제외하는 높이
+const BOTTOM_MARGIN = "-40%";
 const LABEL_GAP = 12;
+// 제목 구분선에서 멈추는 위치를 무작위로 고를 때 양 끝에서 제외하는 비율
+const EDGE_RATIO = 0.15;
 // 스프라이트의 세로 순서: 동, 남동, 남, 남서, 서, 북서, 북, 북동
 const DIRECTION_COUNT = 8;
 const SOUTH_EAST = 1;
 const FRONT = 2;
 const SOUTH_WEST = 3;
 
-// PROFILE 창 오른쪽 끝에서 크래커를 먹다가, 스크롤로 도달한 섹션의 제목까지 달려오는 앵무새
+// PROFILE 창 오른쪽 끝에서 크래커를 먹다가, 스크롤하면 화면 가운데에 가장 가까운 제목으로 달려오는 앵무새
 export default function Polly() {
   preload("/images/polly/eat.svg", { as: "image" });
   preload("/images/polly/walk.svg", { as: "image" });
-  const { activeSectionId } = useActiveId();
   const ref = useRef<HTMLDivElement>(null);
-  const activeIdRef = useRef(activeSectionId);
-  const followRef = useRef<() => void>(undefined);
 
   useEffect(() => {
     const polly = ref.current;
@@ -34,6 +36,8 @@ export default function Polly() {
     const visible = new Set<Element>();
     const size = polly.offsetHeight;
     let target: Element = home;
+    // 제목 구분선에서 멈추는 위치. 0은 제목 글자 옆, 1은 오른쪽 끝
+    let stopRatio = 0;
     let run: Animation | undefined;
 
     // CSS로 지정한 처음 위치의 화면 좌표. 이동 거리는 모두 이 위치를 기준으로 계산
@@ -50,13 +54,15 @@ export default function Polly() {
       const origin = getOrigin();
       const box = stop.getBoundingClientRect();
       const right = box.right - origin.left - size;
-      // 제목 구분선 위에 서며, 섹션마다 제목 글자 옆과 오른쪽 끝을 번갈아 사용
+      // 제목 구분선 위의 무작위 위치에 섬
       const label = document.createRange();
       label.selectNodeContents(stop);
-      const besideLabel =
-        label.getBoundingClientRect().right - origin.left + LABEL_GAP;
+      const left = Math.min(
+        label.getBoundingClientRect().right - origin.left + LABEL_GAP,
+        right,
+      );
       return {
-        x: stops.indexOf(stop) % 2 ? Math.min(besideLabel, right) : right,
+        x: left + (right - left) * stopRatio,
         y: box.top + box.height / 2 - origin.top - size,
       };
     };
@@ -108,18 +114,30 @@ export default function Polly() {
       run.onfinish = stand;
     };
 
-    // 활성 섹션의 제목이 화면에 보일 때만 이동
+    // 맨 위에서는 처음 위치, 그 외에는 화면 가운데에 가장 가까운 지점으로 이동
     const follow = () => {
-      const activeId = activeIdRef.current;
-      const stop =
-        activeId === home.closest("section")?.dataset.id
-          ? home
-          : stops.find(({ id }) => id === activeId);
-      if (!stop || stop === target || !visible.has(stop)) return;
+      const { scrollTop, scrollHeight, clientHeight } = scroller;
+      const view = scroller.getBoundingClientRect();
+      const center = view.top + view.height / 2 - getOrigin().top;
+      const distance = (stop: Element) =>
+        Math.abs(getStopPosition(stop).y - center);
+      let [stop] = stops
+        .filter((stop) => visible.has(stop))
+        .sort((a, b) => distance(a) - distance(b));
+      if (scrollTop <= 0) stop = home;
+      // 맨 아래까지 내려도 가운데로 올라오지 않는 마지막 제목
+      else if (!stop && scrollTop + clientHeight >= scrollHeight - 1)
+        stop = stops[stops.length - 1];
+      if (!stop || stop === target) return;
       target = stop;
+      stopRatio = EDGE_RATIO + Math.random() * (1 - EDGE_RATIO * 2);
       runToTarget();
     };
-    followRef.current = follow;
+
+    const handleScroll = throttle(follow, SCROLL_THROTTLE);
+    scroller.addEventListener("scroll", handleScroll, { passive: true });
+    // 쓰로틀링으로 무시된 마지막 스크롤 위치도 반영
+    scroller.addEventListener("scrollend", follow);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -128,7 +146,7 @@ export default function Polly() {
         );
         follow();
       },
-      { root: scroller },
+      { root: scroller, rootMargin: `0px 0px ${BOTTOM_MARGIN}` },
     );
     stops.forEach((stop) => observer.observe(stop));
 
@@ -138,16 +156,13 @@ export default function Polly() {
     resizeObserver.observe(content);
 
     return () => {
+      scroller.removeEventListener("scroll", handleScroll);
+      scroller.removeEventListener("scrollend", follow);
       observer.disconnect();
       resizeObserver.disconnect();
       run?.cancel();
     };
   }, []);
-
-  useEffect(() => {
-    activeIdRef.current = activeSectionId;
-    followRef.current?.();
-  }, [activeSectionId]);
 
   return (
     <div ref={ref} className={styles.polly} data-eating="" aria-hidden="true" />
