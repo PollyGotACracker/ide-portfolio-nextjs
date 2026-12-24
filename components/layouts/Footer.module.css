@@ -69,13 +69,6 @@
   background-color: var(--item-background-hover);
 }
 
-.icon.bell {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 30px;
-}
-
 .commit {
   white-space: nowrap;
 }
