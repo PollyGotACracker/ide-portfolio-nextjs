@@ -26,7 +26,8 @@ export function getMapItemFromHeading(
   path: string,
   headings: Headings,
 ): [string, string][] {
-  return Object.values(headings).map(
-    (v): [string, string] => [v.label, getPathHref(path, v.separator, v.id)],
-  );
+  return Object.values(headings).flatMap(({ id, label, separator }) => {
+    const href = getPathHref(path, separator, id);
+    return [label, id].map((name): [string, string] => [name, href]);
+  });
 }

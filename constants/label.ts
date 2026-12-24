@@ -52,5 +52,10 @@ export const PAGE_HEADINGS: PageHeadingsMap = new Map([
 
 export const TERMINAL_CD_MAP = new Map<string, string>([
   ...getMapItemFromHeading(PATHS.HOME, HOME_HEADINGS),
-  ...getMapItemFromHeading("", INDEPENDENT_HEADINGS),
+  ...getMapItemFromHeading(PATHS.HOME, INDEPENDENT_HEADINGS),
+  [PATHS.COURSES, PATHS.COURSES],
 ]);
+
+export const TERMINAL_LS_NAMES = [HOME_HEADINGS, INDEPENDENT_HEADINGS].flatMap(
+  (headings) => Object.values(headings).map(({ id }) => id),
+);

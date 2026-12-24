@@ -6,6 +6,7 @@ import { useRouter, usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Log } from "@/types/Terminal";
+import { usePanel } from "@/providers/PanelProvider";
 import { checkWindows } from "@/utils/checker";
 import terminal from "@/utils/terminal";
 import { getDisplayPath } from "@/utils/getPath";
@@ -20,6 +21,7 @@ const DynamicPromptText = dynamic(() => Promise.resolve(PromptText), {
 export default function Terminal() {
   const router = useRouter();
   const pathname = usePathname();
+  const { showBottom } = usePanel();
   const isWindows = checkWindows();
   const terminalRef = useRef<HTMLDivElement>(null);
   const commandRef = useRef<HTMLInputElement>(null);
@@ -37,6 +39,12 @@ export default function Terminal() {
       });
     }
   }, [logs]);
+
+  // 하단 패널은 숨긴 상태로 유지되므로 표시될 때마다 입력창에 포커스
+  useEffect(() => {
+    if (showBottom !== true) return;
+    commandRef.current?.focus({ preventScroll: true });
+  }, [showBottom]);
 
   async function handleEnter(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Enter") {

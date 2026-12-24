@@ -4,7 +4,7 @@ import { Log } from "../types/Terminal";
 import { useRouter } from "next/navigation";
 import { PATHS, portfolioPdfPath } from "@/constants/path";
 import CONFIG from "@/constants/config";
-import { TERMINAL_CD_MAP } from "@/constants/label";
+import { TERMINAL_CD_MAP, TERMINAL_LS_NAMES } from "@/constants/label";
 
 type SetLogs = Dispatch<SetStateAction<Log[][]>>;
 type Router = ReturnType<typeof useRouter>;
@@ -36,6 +36,7 @@ export class CreateTerminal {
           `Available commands:`,
           `   about           Print profile`,
           `   echo <text>     Print text`,
+          `   ls              List pages`,
           `   cd <page>       Navigate to page`,
           `   grep [-iwEF] <keyword>`,
           `                   Search contents`,
@@ -53,6 +54,9 @@ export class CreateTerminal {
       },
       echo(value: string) {
         return value;
+      },
+      ls() {
+        return TERMINAL_LS_NAMES.join("  ");
       },
       cd(value: string) {
         if (!value) {
